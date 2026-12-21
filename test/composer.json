@@ -1,0 +1,23 @@
+{
+    "name": "kingbase/thinkphp32-kingbase-test",
+    "description": "KingbaseES integration tests for ThinkPHP 3.2.5",
+    "type": "project",
+    "license": "Apache-2.0",
+    "require": {
+        "php": "~5.6.0",
+        "ext-pdo": "*",
+        "ext-pdo_kdb": "*"
+    },
+    "repositories": {
+        "packagist.org": false
+    },
+    "autoload": {
+        "classmap": ["../ThinkPHP/Library/Think/Db/Driver/Kingbase.class.php", "../ThinkPHP/Library/Think/Db/Driver/Kingbase/"]
+    },
+    "scripts": {
+        "test": [
+            "Composer\\Config::disableProcessTimeout",
+            "runners/php56 runners/run_delivery_matrix.php"
+        ]
+    }
+}

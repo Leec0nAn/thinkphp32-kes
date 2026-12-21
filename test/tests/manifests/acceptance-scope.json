@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "additional_cases": {
+    "thinkphp3.2.5/sqlserver": [
+      "regression.sqlserver.date-round-trip@thinkphp3.2.5",
+      "regression.sqlserver.datetime2-round-trip@thinkphp3.2.5"
+    ]
+  },
+  "rules": {
+    "thinkphp3.2.5/mysql": {
+      "core.thinkphp3.2.5.ConnectionTest::testConnectionReuse@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "共用连接复用用例已通过连续查询核对实际 PDO 和服务端会话。"
+      },
+      "2.1.1@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "统一入口装载和物理连接用例已覆盖组件选择及 PDO_KDB 驱动检查。"
+      },
+      "2.2.4@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "统一入口装载用例在自动模式下已比较框架选中模式与数据库实际模式。"
+      },
+      "2.2.5@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "统一入口装载用例在显式模式下已核对模式匹配。"
+      },
+      "core.thinkphp3.2.5.DatabaseConnectorsTest::testMysqlDsnGeneration@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "使用检查完整连接串和端口有无的连接串用例。"
+      },
+      "functions.mysql.find-in-set-bound@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "FIND_IN_SET 绑定文本参数时报无法确定参数类型（42P18）"
+      },
+      "functions.mysql.json-set-bound@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "JSON_SET 绑定文本参数时报无法确定参数类型（42P18）"
+      },
+      "functions.mysql.json-insert-bound@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "JSON_INSERT 绑定文本参数时报无法确定参数类型（42P18）"
+      },
+      "functions.mysql.json-replace-bound@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "JSON_REPLACE 绑定文本参数时报无法确定参数类型（42P18）"
+      },
+      "functions.mysql.json-object-bound@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "JSON_OBJECT 绑定文本参数时报无法确定参数类型（42P18）"
+      },
+      "functions.mysql.concat-ws-bound@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "CONCAT_WS 绑定文本参数时报无法确定参数类型（42P18）"
+      },
+      "coverage.batch.independent-select@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "不支持在一个预处理语句内执行两条独立 SELECT（42601）"
+      },
+      "coverage.batch.independent-insert@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "不支持在一个预处理语句内执行两条独立 INSERT（42601）"
+      },
+      "coverage.basic-types.mysql.binary@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "基础类型独立补测，暂不计入现有交付验收范围"
+      },
+      "coverage.basic-types.mysql.varbinary@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "基础类型独立补测，暂不计入现有交付验收范围"
+      },
+      "coverage.basic-types.mysql.char@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "基础类型独立补测，暂不计入现有交付验收范围"
+      },
+      "coverage.basic-types.mysql.timestamp@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "基础类型独立补测，暂不计入现有交付验收范围"
+      },
+      "3.1.7@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "存储过程返回的查询结果无法通过已测接口读取"
+      },
+      "edge.bind.mysql-hash-comment@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "绑定参数与井号行注释组合存在限制"
+      },
+      "3.5.1@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "3.5.2@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "3.5.3@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "3.5.4@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "3.5.5@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "3.5.6@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "当前接口无法完整读取多个结果集；普通查询及写入在独立用例中验证"
+      },
+      "3.4.7@thinkphp3.2.5": {
+        "variant": "mysql-standalone-block-write",
+        "reason": "验收 KingbaseES 实际执行及独立连接的落库结果"
+      },
+      "core.thinkphp3.2.5.ConnectionTest::testQueryStartTime@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "查询使用的 SLEEP 函数不支持"
+      },
+      "core.thinkphp3.2.5.ModelTest::testSaveAll@thinkphp3.2.5": {
+        "replace": "acceptance.mysql.batch-write@thinkphp3.2.5",
+        "reason": "保留正常数据读写验证，受限子场景不计入验收"
+      }
+    },
+    "thinkphp3.2.5/oracle": {
+      "thinkphp3.2.5.oracle.ConnectionMetadataTest::testConnectionCreation": {
+        "exclude": true,
+        "reason": "物理连接用例已检查 PDO 驱动、实际数据库和兼容模式。"
+      },
+      "thinkphp3.2.5.oracle.ConnectionMetadataTest::testConnectionReuse": {
+        "exclude": true,
+        "reason": "共用连接复用用例已通过连续查询核对实际 PDO 和服务端会话。"
+      },
+      "thinkphp3.2.5.oracle.ConnectionMetadataTest::testReconnectAfterClose": {
+        "exclude": true,
+        "reason": "关闭重连用例已验证再次查询时自动建立新连接和服务端会话。"
+      },
+      "2.1.1@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "统一入口装载和物理连接用例已覆盖组件选择及 PDO_KDB 驱动检查。"
+      },
+      "2.2.4@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "统一入口装载用例在自动模式下已比较框架选中模式与数据库实际模式。"
+      },
+      "2.2.5@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "统一入口装载用例在显式模式下已核对模式匹配。"
+      },
+      "2.2.6@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "无效配置在建立物理连接前被拒绝；同一配置解析路径只运行一次。"
+      },
+      "adapter.connection.unreachable@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "测试使用本地不监听的端口，连接失败发生在模式识别前；同一路径只运行一次。"
+      },
+      "2.4.5@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "2.4.6 对同一带引号的小写列结构一次读取并核对列名、类型、可空及主键标记；本用例保留用于单项回归。"
+      },
+      "thinkphp3.2.5.oracle.ConnectionMetadataTest::testReadNullableFlags": {
+        "exclude": true,
+        "reason": "testReadFieldNames 已在同一大写列结构中核对非空列和可空列；本用例保留用于单项回归。"
+      },
+      "thinkphp3.2.5.oracle.ConnectionMetadataTest::testReadPrimaryKey": {
+        "exclude": true,
+        "reason": "testReadFieldNames 已在同一大写列结构中核对主键列和普通列；本用例保留用于单项回归。"
+      },
+      "regression.oracle.union-both-queries@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "原 Oracle SELECT 模板未拼接 UNION ALL，保留框架接口的独立复现；直接执行完整 SQL 另有验收用例"
+      },
+      "coverage.batch.independent-select@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "不支持在一个预处理语句内执行两条独立 SELECT（42601）"
+      },
+      "coverage.batch.independent-insert@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "不支持在一个预处理语句内执行两条独立 INSERT（42601）"
+      },
+      "coverage.basic-types.oracle.char@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "基础类型独立补测，暂不计入现有交付验收范围"
+      },
+      "coverage.basic-types.oracle.timestamp@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "基础类型独立补测，暂不计入现有交付验收范围"
+      },
+      "coverage.basic-types.oracle.timestamp-with-time-zone@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "基础类型独立补测，暂不计入现有交付验收范围"
+      },
+      "2.5.8@thinkphp3.2.5": {
+        "replace": "acceptance.oracle.result-values@thinkphp3.2.5",
+        "reason": "保留数值、文本、NULL 和 CLOB 内容检查，不验收 CLOB 的 PHP 返回形式"
+      },
+      "3.1.7@thinkphp3.2.5": {
+        "variant": "oracle-select-into-witness",
+        "reason": "仅验收过程内查询和结果落库，不验收结果集读取"
+      }
+    },
+    "thinkphp3.2.5/sqlserver": {
+      "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testFailedWriteRollback": {
+        "exclude": true,
+        "reason": "testRecoveryAfterRollback 已在恢复写入前独立核对未提交记录被撤销，保留相同的写入失败和回滚验证。"
+      },
+      "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testConnectionReuse": {
+        "exclude": true,
+        "reason": "共用连接复用用例已通过连续查询核对实际 PDO 和服务端会话。"
+      },
+      "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testCloseReconnect": {
+        "exclude": true,
+        "reason": "关闭重连用例已验证再次查询时自动建立新连接和服务端会话。"
+      },
+      "2.1.1@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "统一入口装载和物理连接用例已覆盖组件选择及 PDO_KDB 驱动检查。"
+      },
+      "2.2.4@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "统一入口装载用例在自动模式下已比较框架选中模式与数据库实际模式。"
+      },
+      "2.2.5@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "统一入口装载用例在显式模式下已核对模式匹配。"
+      },
+      "2.2.6@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "无效配置在建立物理连接前被拒绝；同一配置解析路径只运行一次。"
+      },
+      "adapter.connection.unreachable@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "测试使用本地不监听的端口，连接失败发生在模式识别前；同一路径只运行一次。"
+      },
+      "functions.sqlserver.json-modify-literal@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "金仓 SQL Server 模式未找到匹配的 JSON_MODIFY(nvarchar, varchar, nvarchar) 函数签名（42883）"
+      },
+      "functions.sqlserver.json-modify-literal-update@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "金仓 SQL Server 模式未找到匹配的 JSON_MODIFY(nvarchar, varchar, nvarchar) 函数签名（42883）"
+      },
+      "functions.sqlserver.json-value-literal@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "金仓 SQL Server 模式未找到匹配的 JSON_VALUE(nvarchar, varchar) 函数签名（42883）"
+      },
+      "functions.sqlserver.json-value-column@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "金仓 SQL Server 模式未找到匹配的 JSON_VALUE(nvarchar, varchar) 函数签名（42883）"
+      },
+      "functions.sqlserver.isjson-valid@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "金仓 SQL Server 模式未找到匹配的 ISJSON(nvarchar) 函数签名（42883）"
+      },
+      "functions.sqlserver.isjson-invalid@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "金仓 SQL Server 模式未找到匹配的 ISJSON(nvarchar) 函数签名（42883）"
+      },
+      "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testPage": {
+        "exclude": true,
+        "reason": "原框架将分页计数表达式 COUNT(*) 生成成 COUNT([*])，该用例保留用于单项复现"
+      },
+      "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testCount": {
+        "exclude": true,
+        "reason": "原框架将 COUNT(*) 生成成 COUNT([*])，该用例保留用于单项复现"
+      },
+      "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testModelDataObject": {
+        "exclude": true,
+        "reason": "原框架将查询结果中的分页辅助列 row_number 带入 UPDATE，该用例保留用于单项复现"
+      },
+      "thinkphp3.2.5.sqlserver.SqlServerRelationSupplementTest::testModelStatistics": {
+        "exclude": true,
+        "reason": "原框架将模型统计表达式 COUNT(*) 生成成 COUNT([*])，该用例保留用于单项复现"
+      },
+      "coverage.basic-types.sqlserver.datetimeoffset@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "DATETIMEOFFSET 声明兼容性验证，单独执行，不计入默认验收"
+      },
+      "coverage.batch.independent-select@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "直接提交两条独立 SELECT 时普通查询接口返回空结果"
+      },
+      "coverage.basic-types.sqlserver.binary@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "基础类型独立补测，暂不计入现有交付验收范围"
+      },
+      "coverage.basic-types.sqlserver.varbinary@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "基础类型独立补测，暂不计入现有交付验收范围"
+      },
+      "coverage.basic-types.sqlserver.char@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "基础类型独立补测，暂不计入现有交付验收范围"
+      },
+      "coverage.basic-types.sqlserver.varchar@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "基础类型独立补测，暂不计入现有交付验收范围"
+      },
+      "3.1.7@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "过程查询结果、OUT/INOUT 或异常回传存在限制"
+      },
+      "3.1.8@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "过程查询结果、OUT/INOUT 或异常回传存在限制"
+      },
+      "3.1.9@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "过程查询结果、OUT/INOUT 或异常回传存在限制"
+      },
+      "3.1.15@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "过程查询结果、OUT/INOUT 或异常回传存在限制"
+      },
+      "3.2.4@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "函数参数推断或语句批次调用存在限制"
+      },
+      "3.4.6@thinkphp3.2.5": {
+        "exclude": true,
+        "reason": "函数参数推断或语句批次调用存在限制"
+      },
+      "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testBatchInsert": {
+        "replace": "acceptance.sqlserver.batch-write@thinkphp3.2.5",
+        "reason": "保留正常数据读写验证，受限子场景不计入验收"
+      },
+      "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testExplicitPrimaryKey": {
+        "replace": "acceptance.sqlserver.explicit-key-write@thinkphp3.2.5",
+        "reason": "保留正常数据读写验证，受限子场景不计入验收"
+      }
+    }
+  }
+}

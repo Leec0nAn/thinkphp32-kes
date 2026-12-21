@@ -1,4 +1,23 @@
 **3.2版本已经过了维护生命周期，官方已经不再维护，请及时更新至5.0版本**
+# ThinkPHP 3.2.5 KingbaseES 适配
+
+本分支在原版 ThinkPHP 3.2.5 中增加 KingbaseES 内置驱动类，通过 PDO_KDB 支持 MySQL、Oracle 和 SQL Server 三种兼容模式。原有模型、查询、写入和事务接口保持不变。
+
+## 使用方法
+
+使用 PHP 5.6，安装与运行环境匹配的金仓 PDO_KDB 扩展及客户端库。在应用数据库配置中设置 `DB_TYPE` 为 `kingbase`，填写连接信息即可使用。可通过 `DB_KDB_MODE` 指定 `mysql`、`oracle` 或 `sqlserver`，省略时自动识别。
+
+- [安装与连接配置](docs/KingbaseES安装与配置指南.md)
+- [KingbaseES 访问示例](docs/KingbaseES访问示例.md)
+- [测试工程配置与执行](test/README.md)
+
+## 代码结构
+
+- `ThinkPHP/Library/Think/Db/Driver/Kingbase.class.php`：KingbaseES 内置驱动类。
+- `ThinkPHP/Library/Think/Db/Driver/Kingbase/`：三种模式的方言及共用处理类。
+- `bin/`：连接诊断工具。
+- `examples/`：连接配置示例。
+- `test/`：功能测试工程。
 
 ## 简介
 
