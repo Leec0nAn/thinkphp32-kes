@@ -346,7 +346,7 @@ class SqlServerCoreTest extends SqlServerCoreFixturefe0d11e5
                 return $this->modeTable($this->table)->addAll($data);
             });
         }, array(1, 2, 3, 4, 5), array(4 => array('name' => 'batch-a'), 5 => array('name' => 'batch-b')));
-        $this->assertSame(2, $returned,'原生普通主键批量新增的返回值为影响行数2；不把显式主键或0补偿成2。');
+        $this->assertSame(2, $returned,'普通主键批量新增的返回值为影响行数2；不把显式主键或0补偿成2。');
     }
 
     /** 按主键更新一条记录。 */

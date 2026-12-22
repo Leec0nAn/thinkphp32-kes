@@ -1,6 +1,5 @@
 {
   "schema_version": 2,
-  "version": "2026-11-18-framework-separated",
   "policy": "本分支的金仓 PHPUnit 测试用例。",
   "tests": [
     {
@@ -25,7 +24,6 @@
       "section": "SQL生成与执行",
       "sha256": "63c07357a3d0f118519be242cabbf79ebf3d6378162c7c716d6de126dfd25506",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "scenario": "更新、删除传入空条件，不执行语句；再显式指定 1=1 执行。",
         "expected": "空条件拒绝写入，原记录不变；明确的 1=1 可正常更新和删除。",
@@ -55,7 +53,6 @@
       "section": "SQL生成与执行",
       "sha256": "63c07357a3d0f118519be242cabbf79ebf3d6378162c7c716d6de126dfd25506",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "scenario": "单条及批量新增、更新时使用与自动生成参数同名的显式参数；批量第二行调整字段顺序。",
         "expected": "各字段按原绑定值、字段名写入目标列；更新条件不受自动绑定影响。",
@@ -85,7 +82,6 @@
       "section": "SQL生成与执行",
       "sha256": "63c07357a3d0f118519be242cabbf79ebf3d6378162c7c716d6de126dfd25506",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "scenario": "以包含 %ORDER%、%LIMIT% 的文本条件查询，传入数组排序与分页。",
         "expected": "文本条件不被模板替换，排序方向正确，返回匹配记录。",
@@ -115,7 +111,6 @@
       "section": "SQL生成与执行",
       "sha256": "63c07357a3d0f118519be242cabbf79ebf3d6378162c7c716d6de126dfd25506",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "scenario": "带命名绑定进行 SQL 预览，随后通过同一连接执行使用其他参数的查询。",
         "expected": "预览正确展开参数，实际查询只使用本次绑定并返回指定记录。",
@@ -145,7 +140,6 @@
       "section": "SQL生成与执行",
       "sha256": "63c07357a3d0f118519be242cabbf79ebf3d6378162c7c716d6de126dfd25506",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "scenario": "带命名绑定执行无效查询及更新，再通过原连接执行有效查询。",
         "expected": "无效语句失败，不遗留绑定参数、不改变存值，有效查询正常。",
@@ -173,7 +167,6 @@
       "section": "SQL生成与执行",
       "sha256": "b1eabdfe33d7b6aa45294aaa047b325204e4b7c7155143e3f85823287f10e5fc",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "scenario": "新增及重复键更新使用与自动绑定参数同名的显式参数。",
         "expected": "新增保留手动绑定值，重复键仅按指定值更新。",
@@ -200,9 +193,8 @@
       "execution": "integration",
       "title": "批量新增绑定 NULL",
       "section": "SQL 生成与执行",
-      "sha256": "fe588226c071089274c8979e1d039124bfed298088f75d237cef7effdf86f267",
+      "sha256": "056e5b092e02dc45c6cbae5cc157e295de4cdba73c5799c5b54c3d3e09fb3450",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "scenario": "适配写入路径保留显式命名参数，对照直接传入 NULL 和普通文本。",
         "expected": "独立查询回读三条 NULL 和一条普通文本。",
@@ -228,9 +220,8 @@
       "execution": "integration",
       "title": "存储过程调用保持连接错误模式",
       "section": "存储过程与结果集",
-      "sha256": "cb9ece2d46b556bb347d4626c4c0a6c55f93c87c427ccee1e4863296a1b7fa65",
+      "sha256": "0b7ec4683728c8f77f28f461fab5ee109842311fa878050e56b6389ad679ced2",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "scenario": "检查预览、预处理失败、空结果和正常返回后同一连接的 PDO 错误模式。",
         "expected": "保持调用前的错误模式；空结果继续返回 null。",
@@ -258,9 +249,8 @@
       "execution": "integration",
       "title": "同一连接编号在模式错配后重试",
       "section": "连接与会话",
-      "sha256": "26ea492edf5883ee5d7069bbb2b4ed607ea469079d712248c31961e5dc0beb42",
+      "sha256": "d09f6fdd2f1f59ce18fcd17d698e294e103b4943803bfa6eec98b0514fd5797f",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "scenario": "先建立模式错配的连接，再以正确配置在原编号重试。",
         "expected": "错配连接不进入缓存，重试使用通过校验的连接。",
@@ -288,9 +278,8 @@
       "execution": "integration",
       "title": "初始化会话查询失败后的重试",
       "section": "连接与会话",
-      "sha256": "26ea492edf5883ee5d7069bbb2b4ed607ea469079d712248c31961e5dc0beb42",
+      "sha256": "d09f6fdd2f1f59ce18fcd17d698e294e103b4943803bfa6eec98b0514fd5797f",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "scenario": "模拟初始化查询返回 false，保留原连接编号并重试。",
         "expected": "返回明确错误，失败连接不进入缓存。",
@@ -318,9 +307,8 @@
       "execution": "integration",
       "title": "字段读取前的会话查询失败",
       "section": "连接与会话",
-      "sha256": "26ea492edf5883ee5d7069bbb2b4ed607ea469079d712248c31961e5dc0beb42",
+      "sha256": "d09f6fdd2f1f59ce18fcd17d698e294e103b4943803bfa6eec98b0514fd5797f",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "scenario": "模拟读取当前 Schema 的语句返回 false。",
         "expected": "报告会话查询错误，不对 false 调用结果集接口。",
@@ -346,9 +334,8 @@
       "execution": "integration",
       "title": "读写分离下固定事务连接",
       "section": "事务与数据类型",
-      "sha256": "bec3d2bb6942efccbfd023e6a0e75858d3885680934acd6c8fba67bdea94e094",
+      "sha256": "7432e08fc3793525fc85f1b50712f3a2b59c97251eed2dab7199ef816e9a7966",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "scenario": "分别验证事务内读取、嵌套提交和外层提交或回滚后的连接路由。",
         "expected": "事务内使用主连接，最外层事务结束后恢复读写分离。",
@@ -374,9 +361,8 @@
       "execution": "integration",
       "title": "诊断工具失败提示与空口令处理",
       "section": "连接与会话",
-      "sha256": "470541f580f03624f0a517542779ae8fef5ba65fb47451aaa6e348ae2402d479",
+      "sha256": "f3a7befe79670e4622f8d1c8a5e7da3d27c3489e84235ffe2cd2470e400bd6f3",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "scenario": "指定不可连接的地址，分别使用非空和空口令执行诊断。",
         "expected": "两种情形均尝试建连并返回失败；输出不包含口令。",
@@ -402,9 +388,8 @@
       "execution": "integration",
       "title": "BLOB 十六进制表达式更新",
       "section": "事务与数据类型",
-      "sha256": "d557de805bcda37b77cb65a2f97993d8200e9cf66535e887e0c178247b695fcf",
+      "sha256": "de648b6fb5d26f22f782c8c2ddf2b2ed36ee2b800e1366ebb6016cedd5ed7fe4",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "scenario": "对 BLOB 列以十六进制表达式更新，用独立连接回读。",
         "expected": "生成 BLOB 类型转换，并写入原始字节。",
@@ -430,9 +415,8 @@
       "execution": "integration",
       "title": "BLOB 重复别名与列元数据读取",
       "section": "事务与数据类型",
-      "sha256": "d557de805bcda37b77cb65a2f97993d8200e9cf66535e887e0c178247b695fcf",
+      "sha256": "de648b6fb5d26f22f782c8c2ddf2b2ed36ee2b800e1366ebb6016cedd5ed7fe4",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "scenario": "模拟重复别名和列元数据无法读取的结果集。",
         "expected": "以最后同名列的类型决定是否读取流；元数据不可用时保留原值。",
@@ -458,9 +442,8 @@
       "execution": "integration",
       "title": "FLOAT 列在不同查询选项下的返回格式",
       "section": "事务与数据类型",
-      "sha256": "a465109630d14f6cacdfbce87fdb76cfb6ea5b6e59924962f4974446b3b939a4",
+      "sha256": "dcba541ab5d1475c6c8f5e1f2df5dc38c9615cf2395016f6d07840b6f7b00f4d",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "scenario": "对比普通查询、索引提示、注释及筛选条件文本包含关键字的投影。",
         "expected": "普通字段识别不受影响，表达式及联表不执行该转换。",
@@ -488,7 +471,6 @@
       "section": "元数据与主键",
       "sha256": "f94187f85faffee7858a6fcec186d9f2e3acea615c92f851edc5bdf9f8db5c6b",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "scenario": "对两个 Schema 下的同名表传入方括号限定名、双引号限定名、带别名的限定名和同库三段表名，并核对跨库名不会误读本库同名表。",
         "expected": "返回目标表的字段属性，不混入其他 Schema 的同名表字段。",
@@ -519,7 +501,6 @@
       "section": "内置函数调用",
       "sha256": "c0f32f12d414f68dda7750c046f075b7774de8d55a5718dc2ea13f065a50a6fc",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -543,7 +524,6 @@
       "section": "内置函数调用",
       "sha256": "c0f32f12d414f68dda7750c046f075b7774de8d55a5718dc2ea13f065a50a6fc",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -567,7 +547,6 @@
       "section": "内置函数调用",
       "sha256": "c0f32f12d414f68dda7750c046f075b7774de8d55a5718dc2ea13f065a50a6fc",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -591,7 +570,6 @@
       "section": "内置函数调用",
       "sha256": "c0f32f12d414f68dda7750c046f075b7774de8d55a5718dc2ea13f065a50a6fc",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -615,7 +593,6 @@
       "section": "内置函数调用",
       "sha256": "c0f32f12d414f68dda7750c046f075b7774de8d55a5718dc2ea13f065a50a6fc",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -639,7 +616,6 @@
       "section": "内置函数调用",
       "sha256": "c0f32f12d414f68dda7750c046f075b7774de8d55a5718dc2ea13f065a50a6fc",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -661,9 +637,8 @@
       "execution": "integration",
       "title": "TINYBLOB 绑定写入与查询",
       "section": "事务与数据类型",
-      "sha256": "d557de805bcda37b77cb65a2f97993d8200e9cf66535e887e0c178247b695fcf",
+      "sha256": "de648b6fb5d26f22f782c8c2ddf2b2ed36ee2b800e1366ebb6016cedd5ed7fe4",
       "original_id": null,
-      "source_references": [],
       "package_role": "adapter-points",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\MysqlBinaryFieldTest"
     },
@@ -685,9 +660,8 @@
       "execution": "integration",
       "title": "MEDIUMBLOB 绑定写入与查询",
       "section": "事务与数据类型",
-      "sha256": "d557de805bcda37b77cb65a2f97993d8200e9cf66535e887e0c178247b695fcf",
+      "sha256": "de648b6fb5d26f22f782c8c2ddf2b2ed36ee2b800e1366ebb6016cedd5ed7fe4",
       "original_id": null,
-      "source_references": [],
       "package_role": "adapter-points",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\MysqlBinaryFieldTest"
     },
@@ -709,9 +683,8 @@
       "execution": "integration",
       "title": "LONGBLOB 绑定写入与查询",
       "section": "事务与数据类型",
-      "sha256": "d557de805bcda37b77cb65a2f97993d8200e9cf66535e887e0c178247b695fcf",
+      "sha256": "de648b6fb5d26f22f782c8c2ddf2b2ed36ee2b800e1366ebb6016cedd5ed7fe4",
       "original_id": null,
-      "source_references": [],
       "package_role": "adapter-points",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\MysqlBinaryFieldTest"
     },
@@ -735,7 +708,6 @@
       "section": "内置函数调用",
       "sha256": "7b6bd43ae7a18d18c5e3754792423e318eced9670c9d12baf80ab355453689ea",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MysqlBuiltinFunctionTest"
@@ -760,7 +732,6 @@
       "section": "内置函数调用",
       "sha256": "7b6bd43ae7a18d18c5e3754792423e318eced9670c9d12baf80ab355453689ea",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MysqlBuiltinFunctionTest"
@@ -785,7 +756,6 @@
       "section": "内置函数调用",
       "sha256": "7b6bd43ae7a18d18c5e3754792423e318eced9670c9d12baf80ab355453689ea",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MysqlBuiltinFunctionTest"
@@ -810,7 +780,6 @@
       "section": "内置函数调用",
       "sha256": "7b6bd43ae7a18d18c5e3754792423e318eced9670c9d12baf80ab355453689ea",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MysqlBuiltinFunctionTest"
@@ -835,7 +804,6 @@
       "section": "内置函数调用",
       "sha256": "7b6bd43ae7a18d18c5e3754792423e318eced9670c9d12baf80ab355453689ea",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MysqlBuiltinFunctionTest"
@@ -860,7 +828,6 @@
       "section": "内置函数调用",
       "sha256": "7b6bd43ae7a18d18c5e3754792423e318eced9670c9d12baf80ab355453689ea",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MysqlBuiltinFunctionTest"
@@ -885,7 +852,6 @@
       "section": "内置函数调用",
       "sha256": "7b6bd43ae7a18d18c5e3754792423e318eced9670c9d12baf80ab355453689ea",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MysqlBuiltinFunctionTest"
@@ -910,7 +876,6 @@
       "section": "内置函数调用",
       "sha256": "7b6bd43ae7a18d18c5e3754792423e318eced9670c9d12baf80ab355453689ea",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MysqlBuiltinFunctionTest"
@@ -935,7 +900,6 @@
       "section": "内置函数调用",
       "sha256": "7b6bd43ae7a18d18c5e3754792423e318eced9670c9d12baf80ab355453689ea",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MysqlBuiltinFunctionTest"
@@ -960,7 +924,6 @@
       "section": "内置函数调用",
       "sha256": "7b6bd43ae7a18d18c5e3754792423e318eced9670c9d12baf80ab355453689ea",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MysqlBuiltinFunctionTest"
@@ -985,7 +948,6 @@
       "section": "内置函数调用",
       "sha256": "7b6bd43ae7a18d18c5e3754792423e318eced9670c9d12baf80ab355453689ea",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MysqlBuiltinFunctionTest"
@@ -1010,7 +972,6 @@
       "section": "内置函数调用",
       "sha256": "7b6bd43ae7a18d18c5e3754792423e318eced9670c9d12baf80ab355453689ea",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MysqlBuiltinFunctionTest"
@@ -1035,7 +996,6 @@
       "section": "内置函数调用",
       "sha256": "7b6bd43ae7a18d18c5e3754792423e318eced9670c9d12baf80ab355453689ea",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MysqlBuiltinFunctionTest"
@@ -1060,7 +1020,6 @@
       "section": "内置函数调用",
       "sha256": "7b6bd43ae7a18d18c5e3754792423e318eced9670c9d12baf80ab355453689ea",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MysqlBuiltinFunctionTest"
@@ -1085,7 +1044,6 @@
       "section": "内置函数调用",
       "sha256": "7b6bd43ae7a18d18c5e3754792423e318eced9670c9d12baf80ab355453689ea",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MysqlBuiltinFunctionTest"
@@ -1110,7 +1068,6 @@
       "section": "元数据与主键",
       "sha256": "3c2ab59e5c9d1fe5792d246337e8aafcf832aadbb952db67cf468054f687ea6a",
       "original_id": null,
-      "source_references": [],
       "package_role": "adapter-points",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\MysqlMetadataTest"
     },
@@ -1134,7 +1091,6 @@
       "section": "元数据与主键",
       "sha256": "3c2ab59e5c9d1fe5792d246337e8aafcf832aadbb952db67cf468054f687ea6a",
       "original_id": null,
-      "source_references": [],
       "package_role": "adapter-points",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\MysqlMetadataTest"
     },
@@ -1156,9 +1112,8 @@
       "execution": "integration",
       "title": "普通 FLOAT 精度与不舍入的查询表达式",
       "section": "事务与数据类型",
-      "sha256": "a465109630d14f6cacdfbce87fdb76cfb6ea5b6e59924962f4974446b3b939a4",
+      "sha256": "dcba541ab5d1475c6c8f5e1f2df5dc38c9615cf2395016f6d07840b6f7b00f4d",
       "original_id": null,
-      "source_references": [],
       "package_role": "adapter-points",
       "previous_method": "testMysqlFloatPrecision"
     },
@@ -1182,7 +1137,6 @@
       "section": "元数据与主键",
       "sha256": "3c2ab59e5c9d1fe5792d246337e8aafcf832aadbb952db67cf468054f687ea6a",
       "original_id": null,
-      "source_references": [],
       "package_role": "adapter-points",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\MysqlMetadataTest"
     },
@@ -1208,7 +1162,6 @@
       "section": "SQL生成与执行",
       "sha256": "a9b9240112715dfb6393c1145e1d322c8eb1b38596690c5720a3951537a8859c",
       "original_id": null,
-      "source_references": [],
       "package_role": "adapter-points"
     },
     {
@@ -1231,7 +1184,6 @@
       "section": "SQL生成与执行",
       "sha256": "a489e3120575308a3cbb53a9eaeed25a3b4681eed13afc042d1ca98d1bbaf5cf",
       "original_id": null,
-      "source_references": [],
       "package_role": "adapter-points",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\StatementGenerationTest",
       "previous_method": "testSqlsrvUpdateOptions"
@@ -1256,7 +1208,6 @@
       "section": "SQL生成与执行",
       "sha256": "a489e3120575308a3cbb53a9eaeed25a3b4681eed13afc042d1ca98d1bbaf5cf",
       "original_id": null,
-      "source_references": [],
       "package_role": "adapter-points",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\StatementGenerationTest",
       "previous_method": "testSqlsrvDeleteOptions"
@@ -1283,7 +1234,6 @@
       "section": "SQL生成与执行",
       "sha256": "a9b9240112715dfb6393c1145e1d322c8eb1b38596690c5720a3951537a8859c",
       "original_id": null,
-      "source_references": [],
       "package_role": "adapter-points"
     },
     {
@@ -1306,7 +1256,6 @@
       "section": "事务与数据类型",
       "sha256": "10a786d32bec547bc85157e3d0d9d1763758ac52ab6fe65f077ee638edc51aee",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "legacy_class": "KingbaseTestSuite\\ThinkPHP32\\FrameworkRegression\\TransactionControlTest",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\TransactionControlTest",
@@ -1333,7 +1282,6 @@
       "section": "事务与数据类型",
       "sha256": "d76f0447023a1112d1f5e5a43840dfc9fd5badab45bc0dfbdef3713ae7a2d074",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\TransactionControlTest"
     },
@@ -1359,7 +1307,6 @@
       "section": "事务与数据类型",
       "sha256": "d76f0447023a1112d1f5e5a43840dfc9fd5badab45bc0dfbdef3713ae7a2d074",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\TransactionControlTest"
     },
@@ -1383,7 +1330,6 @@
       "section": "SQL生成与执行",
       "sha256": "9061858ffe5c6371e789aadd51c4916a5d93bb8a5e4f7ccab0bde3e146b7907d",
       "original_id": null,
-      "source_references": [],
       "package_role": "adapter-points",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\MysqlReplaceWriteTest"
     },
@@ -1407,7 +1353,6 @@
       "section": "SQL生成与执行",
       "sha256": "b1eabdfe33d7b6aa45294aaa047b325204e4b7c7155143e3f85823287f10e5fc",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "边界",
         "module_title": "SQL生成与执行",
@@ -1445,7 +1390,6 @@
       "section": "SQL生成与执行",
       "sha256": "b1eabdfe33d7b6aa45294aaa047b325204e4b7c7155143e3f85823287f10e5fc",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "边界",
         "module_title": "SQL生成与执行",
@@ -1485,7 +1429,6 @@
       "section": "框架接入",
       "sha256": "c5f9ae9366126ee995bb9dd243b7d14f05a7d9cc7872582d611e12263051283b",
       "original_id": "2.1.1",
-      "source_references": [],
       "package_role": "adapter-points"
     },
     {
@@ -1510,7 +1453,6 @@
       "section": "连接与会话",
       "sha256": "f907eb6b6fd6a5f66f2717874fd6cfb1f9bfa13fdaa977eea2a857c80a3952f7",
       "original_id": "2.2.1",
-      "source_references": [],
       "package_role": "adapter-points"
     },
     {
@@ -1535,7 +1477,6 @@
       "section": "连接与会话",
       "sha256": "b0618bcc90ee410657f1aefbf975100f61071dcc6d5d1a2abde6252b01451398",
       "original_id": "2.2.2",
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\ConnectionLifecycleRegressionTest"
     },
@@ -1561,7 +1502,6 @@
       "section": "连接与会话",
       "sha256": "f907eb6b6fd6a5f66f2717874fd6cfb1f9bfa13fdaa977eea2a857c80a3952f7",
       "original_id": "2.2.3",
-      "source_references": [],
       "package_role": "adapter-points"
     },
     {
@@ -1586,7 +1526,6 @@
       "section": "连接与会话",
       "sha256": "2584b0de657e3d492506df383323fa21f3ec386ea19fae0d8ac9df088db384d6",
       "original_id": "2.2.4",
-      "source_references": [],
       "package_role": "adapter-points"
     },
     {
@@ -1611,7 +1550,6 @@
       "section": "连接与会话",
       "sha256": "2584b0de657e3d492506df383323fa21f3ec386ea19fae0d8ac9df088db384d6",
       "original_id": "2.2.5",
-      "source_references": [],
       "package_role": "adapter-points"
     },
     {
@@ -1636,7 +1574,6 @@
       "section": "连接与会话",
       "sha256": "2584b0de657e3d492506df383323fa21f3ec386ea19fae0d8ac9df088db384d6",
       "original_id": "2.2.6",
-      "source_references": [],
       "package_role": "adapter-points"
     },
     {
@@ -1661,7 +1598,6 @@
       "section": "连接与会话",
       "sha256": "2584b0de657e3d492506df383323fa21f3ec386ea19fae0d8ac9df088db384d6",
       "original_id": "2.2.7",
-      "source_references": [],
       "package_role": "adapter-points"
     },
     {
@@ -1682,9 +1618,8 @@
       "execution": "integration",
       "title": "指定排序的分页查询",
       "section": "SQL生成与执行",
-      "sha256": "3e841bce2013e31f0c5f404b54c0864b48543c7c9df994ff69f6e51d5fe767f3",
+      "sha256": "43ed8e921c590713823e804aa4243dfa36bbcfc5d1abce844db351dedde57cdc",
       "original_id": "2.3.4",
-      "source_references": [],
       "package_role": "adapter-points"
     },
     {
@@ -1705,9 +1640,8 @@
       "execution": "integration",
       "title": "未指定排序的分页查询",
       "section": "SQL生成与执行",
-      "sha256": "3e841bce2013e31f0c5f404b54c0864b48543c7c9df994ff69f6e51d5fe767f3",
+      "sha256": "43ed8e921c590713823e804aa4243dfa36bbcfc5d1abce844db351dedde57cdc",
       "original_id": "2.3.5",
-      "source_references": [],
       "package_role": "adapter-points"
     },
     {
@@ -1730,7 +1664,6 @@
       "section": "元数据与主键",
       "sha256": "3c2ab59e5c9d1fe5792d246337e8aafcf832aadbb952db67cf468054f687ea6a",
       "original_id": "2.4.1",
-      "source_references": [],
       "package_role": "adapter-points",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\MysqlMetadataTest"
     },
@@ -1754,7 +1687,6 @@
       "section": "元数据与主键",
       "sha256": "3c2ab59e5c9d1fe5792d246337e8aafcf832aadbb952db67cf468054f687ea6a",
       "original_id": "2.4.2",
-      "source_references": [],
       "package_role": "adapter-points",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\MysqlMetadataTest"
     },
@@ -1778,7 +1710,6 @@
       "section": "元数据与主键",
       "sha256": "3c2ab59e5c9d1fe5792d246337e8aafcf832aadbb952db67cf468054f687ea6a",
       "original_id": "2.4.3",
-      "source_references": [],
       "package_role": "adapter-points",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\MysqlMetadataTest"
     },
@@ -1802,7 +1733,6 @@
       "section": "元数据与主键",
       "sha256": "3c2ab59e5c9d1fe5792d246337e8aafcf832aadbb952db67cf468054f687ea6a",
       "original_id": "2.4.4",
-      "source_references": [],
       "package_role": "adapter-points",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\MysqlMetadataTest"
     },
@@ -1826,7 +1756,6 @@
       "section": "元数据与主键",
       "sha256": "b1a9726711db3f1ba0594b09b44d20c08fdec45eafbea7acdfc62f6fe4d43dea",
       "original_id": "2.4.5",
-      "source_references": [],
       "package_role": "adapter-points"
     },
     {
@@ -1849,7 +1778,6 @@
       "section": "元数据与主键",
       "sha256": "b1a9726711db3f1ba0594b09b44d20c08fdec45eafbea7acdfc62f6fe4d43dea",
       "original_id": "2.4.6",
-      "source_references": [],
       "package_role": "adapter-points"
     },
     {
@@ -1872,7 +1800,6 @@
       "section": "元数据与主键",
       "sha256": "b1a9726711db3f1ba0594b09b44d20c08fdec45eafbea7acdfc62f6fe4d43dea",
       "original_id": "2.4.7",
-      "source_references": [],
       "package_role": "adapter-points"
     },
     {
@@ -1895,7 +1822,6 @@
       "section": "元数据与主键",
       "sha256": "f94187f85faffee7858a6fcec186d9f2e3acea615c92f851edc5bdf9f8db5c6b",
       "original_id": "2.4.9",
-      "source_references": [],
       "package_role": "adapter-points"
     },
     {
@@ -1920,7 +1846,6 @@
       "section": "事务与数据类型",
       "sha256": "d76f0447023a1112d1f5e5a43840dfc9fd5badab45bc0dfbdef3713ae7a2d074",
       "original_id": "2.5.1",
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\TransactionControlTest"
     },
@@ -1946,7 +1871,6 @@
       "section": "事务与数据类型",
       "sha256": "d76f0447023a1112d1f5e5a43840dfc9fd5badab45bc0dfbdef3713ae7a2d074",
       "original_id": "2.5.2",
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\TransactionControlTest"
     },
@@ -1968,9 +1892,8 @@
       "execution": "integration",
       "title": "BLOB字段完整保存数据",
       "section": "事务与数据类型",
-      "sha256": "d557de805bcda37b77cb65a2f97993d8200e9cf66535e887e0c178247b695fcf",
+      "sha256": "de648b6fb5d26f22f782c8c2ddf2b2ed36ee2b800e1366ebb6016cedd5ed7fe4",
       "original_id": "2.5.3",
-      "source_references": [],
       "package_role": "adapter-points",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\MysqlBinaryFieldTest"
     },
@@ -1992,9 +1915,8 @@
       "execution": "integration",
       "title": "BLOB字段查询返回字符串",
       "section": "事务与数据类型",
-      "sha256": "d557de805bcda37b77cb65a2f97993d8200e9cf66535e887e0c178247b695fcf",
+      "sha256": "de648b6fb5d26f22f782c8c2ddf2b2ed36ee2b800e1366ebb6016cedd5ed7fe4",
       "original_id": "2.5.4",
-      "source_references": [],
       "package_role": "adapter-points",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\MysqlBinaryFieldTest"
     },
@@ -2016,9 +1938,8 @@
       "execution": "integration",
       "title": "MySQL查询返回PHP类型",
       "section": "事务与数据类型",
-      "sha256": "a465109630d14f6cacdfbce87fdb76cfb6ea5b6e59924962f4974446b3b939a4",
+      "sha256": "dcba541ab5d1475c6c8f5e1f2df5dc38c9615cf2395016f6d07840b6f7b00f4d",
       "original_id": "2.5.7",
-      "source_references": [],
       "package_role": "adapter-points",
       "previous_method": "testMysqlScalarReturnTypes"
     },
@@ -2042,7 +1963,6 @@
       "section": "事务与数据类型",
       "sha256": "f8e123d7112d8f32d3ef5f542361699cfb5a0a5d57e018a71e3586d6b6777160",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "正常",
         "module_title": "事务与数据类型",
@@ -2080,7 +2000,6 @@
       "section": "事务与数据类型",
       "sha256": "0b22aa5ac951f5bef6d3172efb401e466802796a15ae858af967525a30d22dc2",
       "original_id": "2.5.8",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\ResultTypeCompatibilityBoundaryTest"
@@ -2103,9 +2022,8 @@
       "execution": "integration",
       "title": "SQL Server默认整数返回类型",
       "section": "事务与数据类型",
-      "sha256": "a465109630d14f6cacdfbce87fdb76cfb6ea5b6e59924962f4974446b3b939a4",
+      "sha256": "dcba541ab5d1475c6c8f5e1f2df5dc38c9615cf2395016f6d07840b6f7b00f4d",
       "original_id": "2.5.9",
-      "source_references": [],
       "package_role": "adapter-points",
       "previous_method": "testSqlsrvDefaultIntegerReturn"
     },
@@ -2129,7 +2047,6 @@
       "section": "元数据与主键",
       "sha256": "f94187f85faffee7858a6fcec186d9f2e3acea615c92f851edc5bdf9f8db5c6b",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "scenario": "对两个可见Schema中的同名表分别按限定表名读取字段",
         "expected": "各自仅返回指定表的字段及默认值，保留原标记规则",
@@ -2160,7 +2077,6 @@
       "section": "元数据与主键",
       "sha256": "f94187f85faffee7858a6fcec186d9f2e3acea615c92f851edc5bdf9f8db5c6b",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "scenario": "不限定Schema，比较当前连接实际访问的表与字段元数据",
         "expected": "仅返回实际目标表的字段及默认值，不合并另一Schema同名表",
@@ -2191,7 +2107,6 @@
       "section": "连接与会话",
       "sha256": "663c2ac6245b32caafa16e209b49088f966a9f3ff6647a266ae5942297120ec0",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "正常",
         "module_title": "连接与会话",
@@ -2228,7 +2143,6 @@
       "section": "连接与会话",
       "sha256": "663c2ac6245b32caafa16e209b49088f966a9f3ff6647a266ae5942297120ec0",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "正常",
         "module_title": "连接与会话",
@@ -2267,7 +2181,6 @@
       "section": "连接与会话",
       "sha256": "5f63086d01cd7683d1088caa933f340736b3b59ecb60ca4cafbf62bacb3460f2",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "边界",
         "module_title": "连接与会话",
@@ -2306,7 +2219,6 @@
       "section": "连接与会话",
       "sha256": "5f63086d01cd7683d1088caa933f340736b3b59ecb60ca4cafbf62bacb3460f2",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "边界",
         "module_title": "连接与会话",
@@ -2345,7 +2257,6 @@
       "section": "连接与会话",
       "sha256": "5f63086d01cd7683d1088caa933f340736b3b59ecb60ca4cafbf62bacb3460f2",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "边界",
         "module_title": "连接与会话",
@@ -2384,7 +2295,6 @@
       "section": "连接与会话",
       "sha256": "5f63086d01cd7683d1088caa933f340736b3b59ecb60ca4cafbf62bacb3460f2",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "边界",
         "module_title": "连接与会话",
@@ -2423,7 +2333,6 @@
       "section": "自定义函数创建与调用",
       "sha256": "688503ae618ade2bd26334bf18acef6ec3aac13dd7b844405d2f45bf2d169ae5",
       "original_id": "3.3.1",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -2449,7 +2358,6 @@
       "section": "自定义函数创建与调用",
       "sha256": "688503ae618ade2bd26334bf18acef6ec3aac13dd7b844405d2f45bf2d169ae5",
       "original_id": "3.3.2",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -2475,7 +2383,6 @@
       "section": "自定义函数创建与调用",
       "sha256": "688503ae618ade2bd26334bf18acef6ec3aac13dd7b844405d2f45bf2d169ae5",
       "original_id": "3.3.3",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -2501,7 +2408,6 @@
       "section": "自定义函数创建与调用",
       "sha256": "688503ae618ade2bd26334bf18acef6ec3aac13dd7b844405d2f45bf2d169ae5",
       "original_id": "3.3.4",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -2525,7 +2431,6 @@
       "section": "多结果集读取",
       "sha256": "3ea3da3cfecdb211e60ceefde1bf04e2f377f72e45fcaa8b18abfbbeef630e6e",
       "original_id": "3.5.1",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MultiResultReadTest"
@@ -2550,7 +2455,6 @@
       "section": "多结果集读取",
       "sha256": "3ea3da3cfecdb211e60ceefde1bf04e2f377f72e45fcaa8b18abfbbeef630e6e",
       "original_id": "3.5.2",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MultiResultReadTest"
@@ -2575,7 +2479,6 @@
       "section": "多结果集读取",
       "sha256": "3ea3da3cfecdb211e60ceefde1bf04e2f377f72e45fcaa8b18abfbbeef630e6e",
       "original_id": "3.5.3",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MultiResultReadTest"
@@ -2600,7 +2503,6 @@
       "section": "多结果集读取",
       "sha256": "3ea3da3cfecdb211e60ceefde1bf04e2f377f72e45fcaa8b18abfbbeef630e6e",
       "original_id": "3.5.4",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MultiResultReadTest"
@@ -2625,7 +2527,6 @@
       "section": "多结果集读取",
       "sha256": "3ea3da3cfecdb211e60ceefde1bf04e2f377f72e45fcaa8b18abfbbeef630e6e",
       "original_id": "3.5.5",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MultiResultReadTest"
@@ -2650,7 +2551,6 @@
       "section": "多结果集读取",
       "sha256": "3ea3da3cfecdb211e60ceefde1bf04e2f377f72e45fcaa8b18abfbbeef630e6e",
       "original_id": "3.5.6",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MultiResultReadTest"
@@ -2675,7 +2575,6 @@
       "section": "匿名块与语句批次",
       "sha256": "67a2f24ab0d7a5c9ecbf7c8e016e5acde2857fa1545ddd5153bd78d2668d655f",
       "original_id": "3.4.7",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MysqlAnonymousBlockBoundaryTest",
@@ -2701,7 +2600,6 @@
       "section": "内置函数调用",
       "sha256": "158a5475994848deba709b4e0835aa5be7dd5204cc292fbc1c9b44559e83d620",
       "original_id": "3.2.1",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MysqlJsonFunctionTest"
@@ -2726,7 +2624,6 @@
       "section": "内置函数调用",
       "sha256": "158a5475994848deba709b4e0835aa5be7dd5204cc292fbc1c9b44559e83d620",
       "original_id": "3.2.2",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\MysqlJsonFunctionTest"
@@ -2751,7 +2648,6 @@
       "section": "匿名块与语句批次",
       "sha256": "770d067bd5ec222cef483bd7ff96d5ef5118c8d4b6b5a6021b6ff43c76e08c18",
       "original_id": "3.4.1",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -2775,7 +2671,6 @@
       "section": "匿名块与语句批次",
       "sha256": "770d067bd5ec222cef483bd7ff96d5ef5118c8d4b6b5a6021b6ff43c76e08c18",
       "original_id": "3.4.2",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -2799,7 +2694,6 @@
       "section": "匿名块与语句批次",
       "sha256": "770d067bd5ec222cef483bd7ff96d5ef5118c8d4b6b5a6021b6ff43c76e08c18",
       "original_id": "3.4.3",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -2825,7 +2719,6 @@
       "section": "存储过程调用",
       "sha256": "a154aecbd797ec95711045d3f3ca2d0d236d7d164dc8a63d04d10eea773743e3",
       "original_id": "3.1.1",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -2851,7 +2744,6 @@
       "section": "存储过程调用",
       "sha256": "a154aecbd797ec95711045d3f3ca2d0d236d7d164dc8a63d04d10eea773743e3",
       "original_id": "3.1.2",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -2877,7 +2769,6 @@
       "section": "存储过程调用",
       "sha256": "a154aecbd797ec95711045d3f3ca2d0d236d7d164dc8a63d04d10eea773743e3",
       "original_id": "3.1.3",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -2903,7 +2794,6 @@
       "section": "存储过程调用",
       "sha256": "a8d60d478df85376ea69da286e7f1654bdfc2cca64bb4091493e915a2bb0101b",
       "original_id": "3.1.4",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -2929,7 +2819,6 @@
       "section": "存储过程调用",
       "sha256": "a8d60d478df85376ea69da286e7f1654bdfc2cca64bb4091493e915a2bb0101b",
       "original_id": "3.1.5",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -2955,7 +2844,6 @@
       "section": "存储过程调用",
       "sha256": "a8d60d478df85376ea69da286e7f1654bdfc2cca64bb4091493e915a2bb0101b",
       "original_id": "3.1.6",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -2981,7 +2869,6 @@
       "section": "存储过程调用",
       "sha256": "31858e7236c74a1c5a7292e0e9dd5d13a550889474d26b12a3457c0edbdf17ae",
       "original_id": "3.1.14",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -3007,7 +2894,6 @@
       "section": "存储过程调用",
       "sha256": "31858e7236c74a1c5a7292e0e9dd5d13a550889474d26b12a3457c0edbdf17ae",
       "original_id": "3.1.15",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -3033,7 +2919,6 @@
       "section": "存储过程调用",
       "sha256": "a99bc66723cab82a0d9dd98bc1b060caa919d44ee88ad9af393c339475f2d0d9",
       "original_id": "3.1.10",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -3059,7 +2944,6 @@
       "section": "存储过程调用",
       "sha256": "a99bc66723cab82a0d9dd98bc1b060caa919d44ee88ad9af393c339475f2d0d9",
       "original_id": "3.1.11",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -3085,7 +2969,6 @@
       "section": "存储过程调用",
       "sha256": "0e8f8da8c08e5324db4b31891df5ff898128ccaaa7a7a93777a0e7efd328b183",
       "original_id": "3.1.8",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -3111,7 +2994,6 @@
       "section": "存储过程调用",
       "sha256": "0e8f8da8c08e5324db4b31891df5ff898128ccaaa7a7a93777a0e7efd328b183",
       "original_id": "3.1.9",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -3137,7 +3019,6 @@
       "section": "存储过程调用",
       "sha256": "5f3427ebc1c151057f432a5e452b29b853527c87a5843b801248b707e9802354",
       "original_id": "3.1.7",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -3162,7 +3043,6 @@
       "section": "存储过程调用",
       "sha256": "5f3427ebc1c151057f432a5e452b29b853527c87a5843b801248b707e9802354",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -3186,7 +3066,6 @@
       "section": "存储过程调用",
       "sha256": "0e8f8da8c08e5324db4b31891df5ff898128ccaaa7a7a93777a0e7efd328b183",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -3210,7 +3089,6 @@
       "section": "存储过程调用",
       "sha256": "0e8f8da8c08e5324db4b31891df5ff898128ccaaa7a7a93777a0e7efd328b183",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -3235,7 +3113,6 @@
       "section": "内置函数调用",
       "sha256": "4885c59d0599bdee1bf5db1d0f79925eeca65e3f92fc6de2355464a57b2a2dfc",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\BuiltinFunctionTest"
@@ -3261,7 +3138,6 @@
       "section": "内置函数调用",
       "sha256": "4885c59d0599bdee1bf5db1d0f79925eeca65e3f92fc6de2355464a57b2a2dfc",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\BuiltinFunctionTest"
@@ -3286,7 +3162,6 @@
       "section": "内置函数调用",
       "sha256": "4885c59d0599bdee1bf5db1d0f79925eeca65e3f92fc6de2355464a57b2a2dfc",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\BuiltinFunctionTest"
@@ -3311,7 +3186,6 @@
       "section": "内置函数调用",
       "sha256": "4885c59d0599bdee1bf5db1d0f79925eeca65e3f92fc6de2355464a57b2a2dfc",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\BuiltinFunctionTest"
@@ -3337,7 +3211,6 @@
       "section": "内置函数调用",
       "sha256": "4885c59d0599bdee1bf5db1d0f79925eeca65e3f92fc6de2355464a57b2a2dfc",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\BuiltinFunctionTest"
@@ -3362,7 +3235,6 @@
       "section": "内置函数调用",
       "sha256": "4885c59d0599bdee1bf5db1d0f79925eeca65e3f92fc6de2355464a57b2a2dfc",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\BuiltinFunctionTest"
@@ -3387,7 +3259,6 @@
       "section": "内置函数调用",
       "sha256": "4885c59d0599bdee1bf5db1d0f79925eeca65e3f92fc6de2355464a57b2a2dfc",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\BuiltinFunctionTest"
@@ -3412,7 +3283,6 @@
       "section": "内置函数调用",
       "sha256": "4885c59d0599bdee1bf5db1d0f79925eeca65e3f92fc6de2355464a57b2a2dfc",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\BuiltinFunctionTest"
@@ -3437,7 +3307,6 @@
       "section": "内置函数调用",
       "sha256": "4885c59d0599bdee1bf5db1d0f79925eeca65e3f92fc6de2355464a57b2a2dfc",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\BuiltinFunctionTest"
@@ -3462,7 +3331,6 @@
       "section": "内置函数调用",
       "sha256": "4885c59d0599bdee1bf5db1d0f79925eeca65e3f92fc6de2355464a57b2a2dfc",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\BuiltinFunctionTest"
@@ -3487,7 +3355,6 @@
       "section": "内置函数调用",
       "sha256": "4885c59d0599bdee1bf5db1d0f79925eeca65e3f92fc6de2355464a57b2a2dfc",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\BuiltinFunctionTest"
@@ -3512,7 +3379,6 @@
       "section": "内置函数调用",
       "sha256": "4885c59d0599bdee1bf5db1d0f79925eeca65e3f92fc6de2355464a57b2a2dfc",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\BuiltinFunctionTest"
@@ -3537,7 +3403,6 @@
       "section": "内置函数调用",
       "sha256": "4885c59d0599bdee1bf5db1d0f79925eeca65e3f92fc6de2355464a57b2a2dfc",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\BuiltinFunctionTest"
@@ -3562,7 +3427,6 @@
       "section": "内置函数调用",
       "sha256": "4885c59d0599bdee1bf5db1d0f79925eeca65e3f92fc6de2355464a57b2a2dfc",
       "original_id": null,
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\StoredPrograms\\BuiltinFunctionTest"
@@ -3589,7 +3453,6 @@
       "section": "存储过程调用",
       "sha256": "fc6f4d5afa00442f23ed9821da7af605f816872036d90e3b5b90d19c2dc20611",
       "original_id": "3.1.12",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -3615,7 +3478,6 @@
       "section": "存储过程调用",
       "sha256": "fc6f4d5afa00442f23ed9821da7af605f816872036d90e3b5b90d19c2dc20611",
       "original_id": "3.1.13",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -3640,7 +3502,6 @@
       "section": "多结果集读取",
       "sha256": "58e46d0f8ea42c833031392da864a39468db55f012e4874e749f5b19ede6ed49",
       "original_id": "3.5.10",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -3664,7 +3525,6 @@
       "section": "内置函数调用",
       "sha256": "c0f32f12d414f68dda7750c046f075b7774de8d55a5718dc2ea13f065a50a6fc",
       "original_id": "3.2.4",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -3688,7 +3548,6 @@
       "section": "匿名块与语句批次",
       "sha256": "28c36c41a6cb08cfa17e166c770c24c7980706053cd99942471da0b64594a54a",
       "original_id": "3.4.5",
-      "source_references": [],
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
     },
@@ -3712,7 +3571,6 @@
       "section": "匿名块与语句批次",
       "sha256": "28c36c41a6cb08cfa17e166c770c24c7980706053cd99942471da0b64594a54a",
       "original_id": "3.4.6",
-      "source_references": [],
       "catalog": {
         "kind": "正常",
         "module_title": "非需求模块",
@@ -3753,9 +3611,8 @@
       "execution": "integration",
       "title": "一次提交两条独立 SELECT",
       "section": "存储程序与结果集",
-      "sha256": "b6b71e802ea2f9a25c3bb8faf1e3d5b8aaa0e6d92238bb762e2814a3132898be",
+      "sha256": "0352956f7356c6f4aab1e18decfb2f39e4527c2456f4aba10025945d69e26cc4",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "边界",
         "module_title": "存储程序与结果集",
@@ -3793,9 +3650,8 @@
       "execution": "integration",
       "title": "一次提交两条独立 INSERT",
       "section": "存储程序与结果集",
-      "sha256": "b6b71e802ea2f9a25c3bb8faf1e3d5b8aaa0e6d92238bb762e2814a3132898be",
+      "sha256": "0352956f7356c6f4aab1e18decfb2f39e4527c2456f4aba10025945d69e26cc4",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "边界",
         "module_title": "存储程序与结果集",
@@ -3833,7 +3689,6 @@
       "section": "匿名块与语句批次",
       "sha256": "28c36c41a6cb08cfa17e166c770c24c7980706053cd99942471da0b64594a54a",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "正常",
         "module_title": "非需求模块",
@@ -3874,7 +3729,6 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -3898,7 +3752,6 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -3922,7 +3775,6 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -3946,7 +3798,6 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -3970,7 +3821,6 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -3994,7 +3844,6 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4018,7 +3867,6 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4042,7 +3890,6 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4066,7 +3913,6 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4090,7 +3936,6 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4114,7 +3959,6 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4138,7 +3982,6 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4162,7 +4005,6 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4186,7 +4028,6 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4210,7 +4051,6 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4234,7 +4074,6 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4258,7 +4097,6 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4282,7 +4120,6 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4306,7 +4143,6 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4330,7 +4166,6 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4354,7 +4189,6 @@
       "section": "数据库管理与查询",
       "sha256": "8e951416cb2f00dfd3102227a1426a8414428543818725bf51fb0a3e112e608d",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DatabaseConnectorsTest",
       "previous_method": "testMysqlConnector"
@@ -4379,7 +4213,6 @@
       "section": "数据库管理与查询",
       "sha256": "8e951416cb2f00dfd3102227a1426a8414428543818725bf51fb0a3e112e608d",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DatabaseConnectorsTest",
       "previous_method": "testMysqlDsnGeneration"
@@ -4404,7 +4237,6 @@
       "section": "数据库管理与查询",
       "sha256": "8e951416cb2f00dfd3102227a1426a8414428543818725bf51fb0a3e112e608d",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DatabaseConnectorsTest",
       "previous_method": "testMysqlFieldsRetrieval"
@@ -4429,7 +4261,6 @@
       "section": "数据库管理与查询",
       "sha256": "8e951416cb2f00dfd3102227a1426a8414428543818725bf51fb0a3e112e608d",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DatabaseConnectorsTest",
       "previous_method": "testMysqlTablesRetrieval"
@@ -4454,7 +4285,6 @@
       "section": "数据库管理与查询",
       "sha256": "8e951416cb2f00dfd3102227a1426a8414428543818725bf51fb0a3e112e608d",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DatabaseConnectorsTest",
       "previous_method": "testMysqlTransactionSupport"
@@ -4479,7 +4309,6 @@
       "section": "数据库管理与查询",
       "sha256": "8e951416cb2f00dfd3102227a1426a8414428543818725bf51fb0a3e112e608d",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DatabaseConnectorsTest"
     },
@@ -4503,7 +4332,6 @@
       "section": "数据库管理与查询",
       "sha256": "8e951416cb2f00dfd3102227a1426a8414428543818725bf51fb0a3e112e608d",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DatabaseConnectorsTest"
     },
@@ -4527,7 +4355,6 @@
       "section": "数据库管理与查询",
       "sha256": "8e951416cb2f00dfd3102227a1426a8414428543818725bf51fb0a3e112e608d",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DatabaseConnectorsTest"
     },
@@ -4551,7 +4378,6 @@
       "section": "数据库管理与查询",
       "sha256": "8e951416cb2f00dfd3102227a1426a8414428543818725bf51fb0a3e112e608d",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DatabaseConnectorsTest"
     },
@@ -4575,7 +4401,6 @@
       "section": "数据库管理与查询",
       "sha256": "8e951416cb2f00dfd3102227a1426a8414428543818725bf51fb0a3e112e608d",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DatabaseConnectorsTest"
     },
@@ -4599,7 +4424,6 @@
       "section": "数据库管理与查询",
       "sha256": "9b97e007f33fc2e0ac4289282b41db510291a62a9a9084ee204acbd261437d3e",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbManagerTest"
     },
@@ -4623,7 +4447,6 @@
       "section": "数据库管理与查询",
       "sha256": "9b97e007f33fc2e0ac4289282b41db510291a62a9a9084ee204acbd261437d3e",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbManagerTest"
     },
@@ -4647,7 +4470,6 @@
       "section": "数据库管理与查询",
       "sha256": "9b97e007f33fc2e0ac4289282b41db510291a62a9a9084ee204acbd261437d3e",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbManagerTest"
     },
@@ -4671,7 +4493,6 @@
       "section": "数据库管理与查询",
       "sha256": "9b97e007f33fc2e0ac4289282b41db510291a62a9a9084ee204acbd261437d3e",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbManagerTest"
     },
@@ -4695,7 +4516,6 @@
       "section": "数据库管理与查询",
       "sha256": "9b97e007f33fc2e0ac4289282b41db510291a62a9a9084ee204acbd261437d3e",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbManagerTest"
     },
@@ -4719,7 +4539,6 @@
       "section": "数据库管理与查询",
       "sha256": "9b97e007f33fc2e0ac4289282b41db510291a62a9a9084ee204acbd261437d3e",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbManagerTest"
     },
@@ -4743,7 +4562,6 @@
       "section": "数据库管理与查询",
       "sha256": "9b97e007f33fc2e0ac4289282b41db510291a62a9a9084ee204acbd261437d3e",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbManagerTest"
     },
@@ -4767,7 +4585,6 @@
       "section": "数据库管理与查询",
       "sha256": "9b97e007f33fc2e0ac4289282b41db510291a62a9a9084ee204acbd261437d3e",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbManagerTest"
     },
@@ -4791,7 +4608,6 @@
       "section": "数据库管理与查询",
       "sha256": "9b97e007f33fc2e0ac4289282b41db510291a62a9a9084ee204acbd261437d3e",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbManagerTest"
     },
@@ -4815,7 +4631,6 @@
       "section": "数据库管理与查询",
       "sha256": "9b97e007f33fc2e0ac4289282b41db510291a62a9a9084ee204acbd261437d3e",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbManagerTest"
     },
@@ -4839,7 +4654,6 @@
       "section": "数据库管理与查询",
       "sha256": "9b97e007f33fc2e0ac4289282b41db510291a62a9a9084ee204acbd261437d3e",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbManagerTest"
     },
@@ -4863,7 +4677,6 @@
       "section": "数据库管理与查询",
       "sha256": "ea19a53919b3c4cea35f83bc7f1886a15a6bd9301f116914a58805593898242d",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbTest"
     },
@@ -4887,7 +4700,6 @@
       "section": "数据库管理与查询",
       "sha256": "ea19a53919b3c4cea35f83bc7f1886a15a6bd9301f116914a58805593898242d",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbTest"
     },
@@ -4911,7 +4723,6 @@
       "section": "数据库管理与查询",
       "sha256": "ea19a53919b3c4cea35f83bc7f1886a15a6bd9301f116914a58805593898242d",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbTest"
     },
@@ -4935,7 +4746,6 @@
       "section": "数据库管理与查询",
       "sha256": "ea19a53919b3c4cea35f83bc7f1886a15a6bd9301f116914a58805593898242d",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbTest"
     },
@@ -4959,7 +4769,6 @@
       "section": "数据库管理与查询",
       "sha256": "ea19a53919b3c4cea35f83bc7f1886a15a6bd9301f116914a58805593898242d",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbTest"
     },
@@ -4983,7 +4792,6 @@
       "section": "数据库管理与查询",
       "sha256": "0612238e12f38d23a47318ede20b8c5d8f1935d13459e993bbc7b42fae81bf63",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbTransactionTest"
     },
@@ -5007,7 +4815,6 @@
       "section": "模型基础功能",
       "sha256": "ab522bc6f54832a536afbbfbfbf51456ca75c509c183ccdeb1c3d013afdf85e3",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelAccessorTest"
     },
@@ -5031,7 +4838,6 @@
       "section": "模型基础功能",
       "sha256": "ab522bc6f54832a536afbbfbfbf51456ca75c509c183ccdeb1c3d013afdf85e3",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelAccessorTest"
     },
@@ -5055,7 +4861,6 @@
       "section": "模型基础功能",
       "sha256": "ab522bc6f54832a536afbbfbfbf51456ca75c509c183ccdeb1c3d013afdf85e3",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelAccessorTest"
     },
@@ -5079,7 +4884,6 @@
       "section": "模型基础功能",
       "sha256": "fbb06d6778a8dd02dc72beae23aca35871253ef64e8cf9656a647a1045214d3e",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelAutoFieldTest"
     },
@@ -5103,7 +4907,6 @@
       "section": "模型基础功能",
       "sha256": "149cefd2d78c828f4f5c59c8245ebd382186c9c6bee35f08679ef9ff3ae8daac",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelEventTest"
     },
@@ -5127,7 +4930,6 @@
       "section": "模型基础功能",
       "sha256": "149cefd2d78c828f4f5c59c8245ebd382186c9c6bee35f08679ef9ff3ae8daac",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelEventTest"
     },
@@ -5151,7 +4953,6 @@
       "section": "模型基础功能",
       "sha256": "149cefd2d78c828f4f5c59c8245ebd382186c9c6bee35f08679ef9ff3ae8daac",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelEventTest"
     },
@@ -5175,7 +4976,6 @@
       "section": "模型基础功能",
       "sha256": "149cefd2d78c828f4f5c59c8245ebd382186c9c6bee35f08679ef9ff3ae8daac",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelEventTest"
     },
@@ -5199,7 +4999,6 @@
       "section": "模型基础功能",
       "sha256": "11df73bafc3872342c26614e99c11fa8dcef59339df2ff28c366e21881941e0e",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelFieldMappingTest"
     },
@@ -5223,7 +5022,6 @@
       "section": "模型基础功能",
       "sha256": "d91b1153c32c5b34c5654c57591c43208e6a6041001158a0411b29d0bffc2599",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelFieldTypeTest"
     },
@@ -5247,7 +5045,6 @@
       "section": "模型基础功能",
       "sha256": "d91b1153c32c5b34c5654c57591c43208e6a6041001158a0411b29d0bffc2599",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelFieldTypeTest"
     },
@@ -5271,7 +5068,6 @@
       "section": "模型关联",
       "sha256": "08ab382a0cfe3ba279c38e7e66430e7b69fb48d9c5840e3a0f925822b8fd1146",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelManyToManyTest"
     },
@@ -5295,7 +5091,6 @@
       "section": "模型关联",
       "sha256": "08ab382a0cfe3ba279c38e7e66430e7b69fb48d9c5840e3a0f925822b8fd1146",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelManyToManyTest"
     },
@@ -5319,7 +5114,6 @@
       "section": "模型关联",
       "sha256": "08ab382a0cfe3ba279c38e7e66430e7b69fb48d9c5840e3a0f925822b8fd1146",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelManyToManyTest"
     },
@@ -5343,7 +5137,6 @@
       "section": "模型关联",
       "sha256": "a3f547e6237eb141169e88f25bae6c75267b234500a98335a186e09b6b8f3397",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelOneToManyTest"
     },
@@ -5367,7 +5160,6 @@
       "section": "模型关联",
       "sha256": "590d50ff18cd656ac34fa5dfd0c032ac3c06b17136e5660969fb17b41fb10bbe",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelOneToOneTest"
     },
@@ -5391,7 +5183,6 @@
       "section": "模型关联",
       "sha256": "590d50ff18cd656ac34fa5dfd0c032ac3c06b17136e5660969fb17b41fb10bbe",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelOneToOneTest"
     },
@@ -5415,7 +5206,6 @@
       "section": "模型关联",
       "sha256": "590d50ff18cd656ac34fa5dfd0c032ac3c06b17136e5660969fb17b41fb10bbe",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelOneToOneTest"
     },
@@ -5439,7 +5229,6 @@
       "section": "模型关联",
       "sha256": "590d50ff18cd656ac34fa5dfd0c032ac3c06b17136e5660969fb17b41fb10bbe",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelOneToOneTest"
     },
@@ -5463,7 +5252,6 @@
       "section": "模型关联",
       "sha256": "590d50ff18cd656ac34fa5dfd0c032ac3c06b17136e5660969fb17b41fb10bbe",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelOneToOneTest"
     },
@@ -5487,7 +5275,6 @@
       "section": "模型关联",
       "sha256": "db70b2298eb40d045604e7803b1725a2956c0023c885d833941a2d6a618aca4d",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelSelfRelationTest"
     },
@@ -5511,7 +5298,6 @@
       "section": "模型关联",
       "sha256": "db70b2298eb40d045604e7803b1725a2956c0023c885d833941a2d6a618aca4d",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelSelfRelationTest"
     },
@@ -5535,7 +5321,6 @@
       "section": "模型关联",
       "sha256": "db70b2298eb40d045604e7803b1725a2956c0023c885d833941a2d6a618aca4d",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelSelfRelationTest"
     },
@@ -5559,7 +5344,6 @@
       "section": "模型关联",
       "sha256": "db70b2298eb40d045604e7803b1725a2956c0023c885d833941a2d6a618aca4d",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelSelfRelationTest"
     },
@@ -5581,9 +5365,8 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testCreate",
       "section": "模型基础功能",
-      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
+      "sha256": "a8fb1718646a0f2edfd4981940330557c547d396d1864fb8adc924b7e1f31f43",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -5605,9 +5388,8 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testUpdate",
       "section": "模型基础功能",
-      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
+      "sha256": "a8fb1718646a0f2edfd4981940330557c547d396d1864fb8adc924b7e1f31f43",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -5629,9 +5411,8 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testDelete",
       "section": "模型基础功能",
-      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
+      "sha256": "a8fb1718646a0f2edfd4981940330557c547d396d1864fb8adc924b7e1f31f43",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -5653,9 +5434,8 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testSave",
       "section": "模型基础功能",
-      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
+      "sha256": "a8fb1718646a0f2edfd4981940330557c547d396d1864fb8adc924b7e1f31f43",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -5677,9 +5457,8 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testLocalScope",
       "section": "模型基础功能",
-      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
+      "sha256": "a8fb1718646a0f2edfd4981940330557c547d396d1864fb8adc924b7e1f31f43",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -5701,9 +5480,8 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testIncrement",
       "section": "模型基础功能",
-      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
+      "sha256": "a8fb1718646a0f2edfd4981940330557c547d396d1864fb8adc924b7e1f31f43",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -5725,9 +5503,8 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testDecrement",
       "section": "模型基础功能",
-      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
+      "sha256": "a8fb1718646a0f2edfd4981940330557c547d396d1864fb8adc924b7e1f31f43",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -5749,9 +5526,8 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testClone",
       "section": "模型基础功能",
-      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
+      "sha256": "a8fb1718646a0f2edfd4981940330557c547d396d1864fb8adc924b7e1f31f43",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -5773,9 +5549,8 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testPaginate",
       "section": "模型基础功能",
-      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
+      "sha256": "a8fb1718646a0f2edfd4981940330557c547d396d1864fb8adc924b7e1f31f43",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -5797,9 +5572,8 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testAggregate",
       "section": "模型基础功能",
-      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
+      "sha256": "a8fb1718646a0f2edfd4981940330557c547d396d1864fb8adc924b7e1f31f43",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -5821,9 +5595,8 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testReadonlyField",
       "section": "模型基础功能",
-      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
+      "sha256": "a8fb1718646a0f2edfd4981940330557c547d396d1864fb8adc924b7e1f31f43",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -5845,9 +5618,8 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testSaveAll",
       "section": "模型基础功能",
-      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
+      "sha256": "a8fb1718646a0f2edfd4981940330557c547d396d1864fb8adc924b7e1f31f43",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -5869,9 +5641,8 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testValue",
       "section": "模型基础功能",
-      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
+      "sha256": "a8fb1718646a0f2edfd4981940330557c547d396d1864fb8adc924b7e1f31f43",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -5893,9 +5664,8 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testColumn",
       "section": "模型基础功能",
-      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
+      "sha256": "a8fb1718646a0f2edfd4981940330557c547d396d1864fb8adc924b7e1f31f43",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -5919,7 +5689,6 @@
       "section": "数据库管理与查询",
       "sha256": "b4121d9905a11378b51e8631fcb2f7e047021d7cf558278cd8fd780877c457ed",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\PaginatorTest"
     },
@@ -5943,7 +5712,6 @@
       "section": "数据库管理与查询",
       "sha256": "b4121d9905a11378b51e8631fcb2f7e047021d7cf558278cd8fd780877c457ed",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\PaginatorTest"
     },
@@ -5967,7 +5735,6 @@
       "section": "数据库管理与查询",
       "sha256": "b4121d9905a11378b51e8631fcb2f7e047021d7cf558278cd8fd780877c457ed",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\PaginatorTest"
     },
@@ -5991,7 +5758,6 @@
       "section": "数据库管理与查询",
       "sha256": "b4121d9905a11378b51e8631fcb2f7e047021d7cf558278cd8fd780877c457ed",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\PaginatorTest"
     },
@@ -6015,7 +5781,6 @@
       "section": "数据库管理与查询",
       "sha256": "b4121d9905a11378b51e8631fcb2f7e047021d7cf558278cd8fd780877c457ed",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\PaginatorTest"
     },
@@ -6039,7 +5804,6 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6063,7 +5827,6 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6087,7 +5850,6 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6111,7 +5873,6 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6135,7 +5896,6 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6159,7 +5919,6 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6183,7 +5942,6 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6207,7 +5965,6 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6231,7 +5988,6 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6255,7 +6011,6 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6279,7 +6034,6 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6303,7 +6057,6 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6327,7 +6080,6 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6351,7 +6103,6 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6375,7 +6126,6 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6399,7 +6149,6 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6423,7 +6172,6 @@
       "section": "模型基础功能",
       "sha256": "c2532915a7221fccd3b1970a7579398985bad36de96dca3d587a2ca5f55733b4",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\TimeFieldTest"
     },
@@ -6447,7 +6195,6 @@
       "section": "模型基础功能",
       "sha256": "c2532915a7221fccd3b1970a7579398985bad36de96dca3d587a2ca5f55733b4",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\TimeFieldTest"
     },
@@ -6471,7 +6218,6 @@
       "section": "模型基础功能",
       "sha256": "c2532915a7221fccd3b1970a7579398985bad36de96dca3d587a2ca5f55733b4",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\TimeFieldTest"
     },
@@ -6495,7 +6241,6 @@
       "section": "模型基础功能",
       "sha256": "c2532915a7221fccd3b1970a7579398985bad36de96dca3d587a2ca5f55733b4",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\TimeFieldTest"
     },
@@ -6519,7 +6264,6 @@
       "section": "模型基础功能",
       "sha256": "c2532915a7221fccd3b1970a7579398985bad36de96dca3d587a2ca5f55733b4",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\TimeFieldTest"
     },
@@ -6543,7 +6287,6 @@
       "section": "模型基础功能",
       "sha256": "c2532915a7221fccd3b1970a7579398985bad36de96dca3d587a2ca5f55733b4",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\TimeFieldTest"
     },
@@ -6567,7 +6310,6 @@
       "section": "模型基础功能",
       "sha256": "c2532915a7221fccd3b1970a7579398985bad36de96dca3d587a2ca5f55733b4",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\TimeFieldTest"
     },
@@ -6591,7 +6333,6 @@
       "section": "事务与数据类型",
       "sha256": "37481ce7e42635279c66ef1a96f3b65e3dfa816c6a996d4bd4e4d63caa97cfdd",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "边界",
         "module_title": "事务与数据类型",
@@ -6628,7 +6369,6 @@
       "section": "事务与数据类型",
       "sha256": "346ef568e1401ee0c70debd0830804bc3163b9bf5b0b8837b9986083439fcb5d",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "正常",
         "module_title": "事务与数据类型",
@@ -6667,7 +6407,6 @@
       "section": "事务与数据类型",
       "sha256": "346ef568e1401ee0c70debd0830804bc3163b9bf5b0b8837b9986083439fcb5d",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "正常",
         "module_title": "事务与数据类型",
@@ -6706,7 +6445,6 @@
       "section": "事务与数据类型",
       "sha256": "2407a8d2cef52f5f10587ede4630490638152e6eb6cbd6c27dd4701e7626181a",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "正常",
         "module_title": "事务与数据类型",
@@ -6745,7 +6483,6 @@
       "section": "事务与数据类型",
       "sha256": "2407a8d2cef52f5f10587ede4630490638152e6eb6cbd6c27dd4701e7626181a",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "正常",
         "module_title": "事务与数据类型",
@@ -6784,7 +6521,6 @@
       "section": "事务与数据类型",
       "sha256": "cc07f69766d46e30ee9c317010b1e60cf831aa5aa70deb7c6157c9a894fe6fb1",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "正常",
         "module_title": "事务与数据类型",
@@ -6822,7 +6558,6 @@
       "section": "事务与数据类型",
       "sha256": "cc07f69766d46e30ee9c317010b1e60cf831aa5aa70deb7c6157c9a894fe6fb1",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "正常",
         "module_title": "事务与数据类型",
@@ -6860,7 +6595,6 @@
       "section": "事务与数据类型",
       "sha256": "b794567893a8880eea244285cd78052ea0f3da6106bb3a4da3635eed436d09ac",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "正常",
         "module_title": "事务与数据类型",
@@ -6900,7 +6634,6 @@
       "section": "事务与数据类型",
       "sha256": "53c25383f4b38b5462e811ab57d825b848a1d251940aab03b2f72f2712b14eb1",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "正常",
         "module_title": "事务与数据类型",
@@ -6938,7 +6671,6 @@
       "section": "事务与数据类型",
       "sha256": "53c25383f4b38b5462e811ab57d825b848a1d251940aab03b2f72f2712b14eb1",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "正常",
         "module_title": "事务与数据类型",
@@ -6976,7 +6708,6 @@
       "section": "事务与数据类型",
       "sha256": "53c25383f4b38b5462e811ab57d825b848a1d251940aab03b2f72f2712b14eb1",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "正常",
         "module_title": "事务与数据类型",
@@ -7014,7 +6745,6 @@
       "section": "事务与数据类型",
       "sha256": "53c25383f4b38b5462e811ab57d825b848a1d251940aab03b2f72f2712b14eb1",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "正常",
         "module_title": "事务与数据类型",
@@ -7052,7 +6782,6 @@
       "section": "事务与数据类型",
       "sha256": "a73613918f0869d000d492d63bd7a00e33a89c36bc98edd992341c3c38dee0fd",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "正常",
         "module_title": "事务与数据类型",
@@ -7090,7 +6819,6 @@
       "section": "事务与数据类型",
       "sha256": "a73613918f0869d000d492d63bd7a00e33a89c36bc98edd992341c3c38dee0fd",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "正常",
         "module_title": "事务与数据类型",
@@ -7128,7 +6856,6 @@
       "section": "SQL生成与执行",
       "sha256": "f35dc5ea7a108267339f002d070cf8836340bfcaf0784a80aa99120ddeb35081",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "正常",
         "module_title": "SQL生成与执行",
@@ -7166,7 +6893,6 @@
       "section": "SQL生成与执行",
       "sha256": "a9b7115e78d0820ca3e8687da18cd920ddc76d44276ead528b5efdbf7cfc6540",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "正常",
         "module_title": "SQL生成与执行",
@@ -7204,7 +6930,6 @@
       "section": "SQL生成与执行",
       "sha256": "a9b7115e78d0820ca3e8687da18cd920ddc76d44276ead528b5efdbf7cfc6540",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "正常",
         "module_title": "SQL生成与执行",
@@ -7244,7 +6969,6 @@
       "section": "SQL生成与执行",
       "sha256": "e924d990af67428c381db8986d9d5ce4ebeaf1a8c37e42857c53815e1c1d6d9e",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "边界",
         "module_title": "SQL生成与执行",
@@ -7286,7 +7010,6 @@
       "section": "SQL生成与执行",
       "sha256": "e924d990af67428c381db8986d9d5ce4ebeaf1a8c37e42857c53815e1c1d6d9e",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "边界",
         "module_title": "SQL生成与执行",
@@ -7328,7 +7051,6 @@
       "section": "SQL生成与执行",
       "sha256": "e924d990af67428c381db8986d9d5ce4ebeaf1a8c37e42857c53815e1c1d6d9e",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "边界",
         "module_title": "SQL生成与执行",
@@ -7370,7 +7092,6 @@
       "section": "SQL生成与执行",
       "sha256": "e924d990af67428c381db8986d9d5ce4ebeaf1a8c37e42857c53815e1c1d6d9e",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "边界",
         "module_title": "SQL生成与执行",
@@ -7412,7 +7133,6 @@
       "section": "SQL生成与执行",
       "sha256": "e924d990af67428c381db8986d9d5ce4ebeaf1a8c37e42857c53815e1c1d6d9e",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "边界",
         "module_title": "SQL生成与执行",
@@ -7452,14 +7172,13 @@
       "section": "SQL生成与执行",
       "sha256": "58c397f2658cd54f3d7a21aa75181067686ed744678dba06ff59abc7fd056222",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "边界",
         "module_title": "SQL生成与执行",
         "requirement_id": "execute",
         "requirement_title": "参数绑定、SQL执行与异常返回",
         "scenario": "用 MySQL # 行注释包住占位符样式文本，绑定实际查询参数。",
-        "expected": "执行成功时返回目标记录；若与原生同报 HY093，不计为通过，记录 PDO 限制。",
+        "expected": "执行成功时返回目标记录；若报 HY093，记录 PDO 限制，不计为通过。",
         "apis": [
           "Model::bind()",
           "Model::where()",
@@ -7495,7 +7214,6 @@
       "section": "SQL生成与执行",
       "sha256": "e924d990af67428c381db8986d9d5ce4ebeaf1a8c37e42857c53815e1c1d6d9e",
       "original_id": null,
-      "source_references": [],
       "catalog": {
         "kind": "边界",
         "module_title": "SQL生成与执行",
@@ -7533,9 +7251,8 @@
       "execution": "integration",
       "title": "BLOB 批量新增及更新保留完整字节",
       "section": "事务与数据类型",
-      "sha256": "d557de805bcda37b77cb65a2f97993d8200e9cf66535e887e0c178247b695fcf",
+      "sha256": "de648b6fb5d26f22f782c8c2ddf2b2ed36ee2b800e1366ebb6016cedd5ed7fe4",
       "original_id": null,
-      "source_references": [],
       "package_role": "adapter-points",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\MysqlBinaryFieldTest"
     },
@@ -7557,9 +7274,8 @@
       "execution": "integration",
       "title": "BLOB 十六进制表达式完整写入",
       "section": "事务与数据类型",
-      "sha256": "d557de805bcda37b77cb65a2f97993d8200e9cf66535e887e0c178247b695fcf",
+      "sha256": "de648b6fb5d26f22f782c8c2ddf2b2ed36ee2b800e1366ebb6016cedd5ed7fe4",
       "original_id": null,
-      "source_references": [],
       "package_role": "adapter-points",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\MysqlBinaryFieldTest"
     },
@@ -7585,7 +7301,6 @@
       "section": "框架接入",
       "sha256": "a45b0fef40a4eb84009a539a1e6cc37d3ead70f81cbcdd8e31e3e02435996e0b",
       "original_id": null,
-      "source_references": [],
       "package_role": "adapter-points"
     },
     {
@@ -7608,7 +7323,6 @@
       "section": "连接与会话",
       "sha256": "663c2ac6245b32caafa16e209b49088f966a9f3ff6647a266ae5942297120ec0",
       "original_id": null,
-      "source_references": [],
       "package_role": "adapter-points",
       "previous_method": "testMysqlDsnGeneration"
     },
@@ -7634,7 +7348,6 @@
       "section": "连接与会话",
       "sha256": "764ff4151353150919971ca083634022c2982526b933641a392340830d51ea08",
       "original_id": null,
-      "source_references": [],
       "package_role": "adapter-points"
     },
     {
@@ -7658,7 +7371,6 @@
       "section": "元数据与主键",
       "sha256": "5e3556d20748f671f41f143e288405ca39c0f549a4e5c97f72090d2bc7ec6f42",
       "original_id": null,
-      "source_references": [],
       "package_role": "adapter-points"
     },
     {
@@ -7682,7 +7394,6 @@
       "section": "元数据与主键",
       "sha256": "5e3556d20748f671f41f143e288405ca39c0f549a4e5c97f72090d2bc7ec6f42",
       "original_id": null,
-      "source_references": [],
       "package_role": "adapter-points"
     },
     {
@@ -7703,9 +7414,8 @@
       "execution": "integration",
       "title": "分页保留排序表达式",
       "section": "SQL生成与执行",
-      "sha256": "3e841bce2013e31f0c5f404b54c0864b48543c7c9df994ff69f6e51d5fe767f3",
+      "sha256": "43ed8e921c590713823e804aa4243dfa36bbcfc5d1abce844db351dedde57cdc",
       "original_id": null,
-      "source_references": [],
       "package_role": "adapter-points"
     },
     {
@@ -7728,7 +7438,6 @@
       "section": "元数据与主键",
       "sha256": "b1a9726711db3f1ba0594b09b44d20c08fdec45eafbea7acdfc62f6fe4d43dea",
       "original_id": null,
-      "source_references": [],
       "package_role": "adapter-points"
     },
     {
@@ -7749,9 +7458,8 @@
       "execution": "integration",
       "title": "SQL Server 整数、文本和空值的查询返回",
       "section": "事务与数据类型",
-      "sha256": "a465109630d14f6cacdfbce87fdb76cfb6ea5b6e59924962f4974446b3b939a4",
+      "sha256": "dcba541ab5d1475c6c8f5e1f2df5dc38c9615cf2395016f6d07840b6f7b00f4d",
       "original_id": null,
-      "source_references": [],
       "package_role": "adapter-points",
       "previous_method": "testSqlsrvScalarReturnTypes"
     },
@@ -7777,7 +7485,6 @@
       "section": "SQL生成与执行",
       "sha256": "e924d990af67428c381db8986d9d5ce4ebeaf1a8c37e42857c53815e1c1d6d9e",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\FrameworkRegression\\ParameterBindingBoundaryTest"
     },
@@ -7801,7 +7508,6 @@
       "section": "SQL生成与执行",
       "sha256": "0a8bf884b035608e05c99d888c07cc58c7133f815bce7c851b134202fe95b332",
       "original_id": null,
-      "source_references": [],
       "package_role": "framework-regression"
     },
     {
@@ -7826,14 +7532,7 @@
       "section": "连接与会话",
       "sha256": "f907eb6b6fd6a5f66f2717874fd6cfb1f9bfa13fdaa977eea2a857c80a3952f7",
       "original_id": null,
-      "source_references": [],
       "package_role": "adapter-points"
     }
-  ],
-  "counts": {
-    "adapter-points": 62,
-    "stored-programs": 66,
-    "core": 113,
-    "framework-regression": 26
-  }
+  ]
 }

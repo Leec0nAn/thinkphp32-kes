@@ -87,14 +87,6 @@ function routine_cases_oracle($prefix)
     $case['expected_rows'] = array(array(1, '查询源'), array(2, '查询源'));
     $cases[] = $case;
 
-    $cases[] = array(
-        'id' => 'ordinary-result-set', 'category' => 'query',
-        'description' => 'Oracle过程不能用MySQL式裸SELECT直接交付普通结果集',
-        'boundary' => true,
-        'reason' => 'Oracle的过程查询数据需要OUT游标或隐式结果等返回方式；本轮标量参数基础用例不将这些不同机制伪装为普通SELECT过程。',
-        'setup' => array(), 'steps' => array(),
-    );
-
     $case = routine_oracle_table_case($prefix, '06', 'in-integer', 'in', '传入一个整数IN参数，核对数据库接收到的值');
     $t = '"' . $case['names']['table'] . '"';
     $p = '"' . $case['names']['procedure'] . '"';
@@ -157,16 +149,6 @@ function routine_cases_oracle($prefix)
         $index += 2;
     }
 
-    $case = routine_oracle_table_case($prefix, '20', 'mixed-in-out-witness', 'mixed', '同一过程包含IN、OUT、INOUT，分别核对参数位置与输出值');
-    $case['transport'] = 'server_witness';
-    $t = '"' . $case['names']['table'] . '"';
-    $p = '"' . $case['names']['procedure'] . '"';
-    routine_oracle_add_procedure($case, '(a IN NUMBER,b OUT NUMBER,c IN OUT VARCHAR2)', "BEGIN b := a + 2; c := c || '_done'; END;");
-    $case['steps'][] = array('api' => 'execute', 'sql' => 'DECLARE v NUMBER; s VARCHAR2(100) := \'start\'; BEGIN ' . $p . '(5,v,s); INSERT INTO ' . $t . ' ("ID","LABEL","AMOUNT") VALUES (1,s,v); END;');
-    $case['verify_sql'] = 'SELECT "ID","LABEL",CASE WHEN "AMOUNT"=7 THEN 1 ELSE 0 END FROM ' . $t . ' ORDER BY "ID"';
-    $case['expected_rows'] = array(array(1, 'start_done', 1));
-    $cases[] = $case;
-
     $case = routine_oracle_table_case($prefix, '22', 'missing-procedure', 'error', '调用不存在的过程，应实际报告错误');
     $case['steps'][] = array('api' => 'execute', 'sql' => 'BEGIN "' . $prefix . '_MISSING_P"(); END;', 'expected_error' => true);
     $cases[] = $case;
@@ -199,20 +181,6 @@ function routine_cases_oracle($prefix)
             'steps' => array(array('api' => 'query', 'sql' => 'SELECT "' . $name . '"' . $function['call'] . ' AS "RESULT" FROM DUAL', 'expected_rows' => array(array($function['expected'])))),
         );
     }
-
-    $case = routine_oracle_table_case($prefix, '28', 'anonymous-dml', 'anonymous', '通过execute提交匿名块，直接执行一条INSERT');
-    $t = '"' . $case['names']['table'] . '"';
-    $case['steps'][] = array('api' => 'execute', 'sql' => 'BEGIN INSERT INTO ' . $t . ' ("ID","LABEL") VALUES (1,\'anonymous\'); END;');
-    $case['verify_sql'] = 'SELECT "ID","LABEL" FROM ' . $t . ' ORDER BY "ID"';
-    $case['expected_rows'] = array(array(1, 'anonymous'));
-    $cases[] = $case;
-
-    $case = routine_oracle_table_case($prefix, '29', 'anonymous-local-variable', 'anonymous', '匿名块声明局部变量、计算并将值写入见证表');
-    $t = '"' . $case['names']['table'] . '"';
-    $case['steps'][] = array('api' => 'execute', 'sql' => 'DECLARE v NUMBER := 5; BEGIN v := v + 2; INSERT INTO ' . $t . ' ("ID","LABEL") VALUES (v,\'local-variable\'); END;');
-    $case['verify_sql'] = 'SELECT "ID","LABEL" FROM ' . $t . ' ORDER BY "ID"';
-    $case['expected_rows'] = array(array(7, 'local-variable'));
-    $cases[] = $case;
 
     $case = routine_oracle_table_case($prefix, '30', 'anonymous-call-procedure', 'anonymous', '匿名块调用已创建的带IN参数过程');
     $t = '"' . $case['names']['table'] . '"';

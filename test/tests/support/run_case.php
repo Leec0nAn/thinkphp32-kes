@@ -8,7 +8,6 @@ use KingbaseTestSuite\Support\PhpUnitRuntime;
 use KingbaseTestSuite\Support\PhpUnitScenarioTest;
 
 ini_set('display_errors', '0');
-ini_set('zend.exception_ignore_args', '1');
 $options = getopt('', array('file:', 'class:', 'method:', 'framework:', 'mode:', 'backend:', 'report:',
     'keep-objects', 'acceptance-selection:'));
 foreach (array('file', 'class', 'method', 'framework', 'mode', 'report') as $key) {
@@ -100,9 +99,6 @@ try {
     $report['status'] = 'BLOCKED';
     $report['reason'] = $error->getMessage();
 } catch (\Exception $error) {
-    $report['status'] = 'PROCESS_ERROR';
-    $report['error'] = array('class' => get_class($error), 'message' => $error->getMessage());
-} catch (\Throwable $error) {
     $report['status'] = 'PROCESS_ERROR';
     $report['error'] = array('class' => get_class($error), 'message' => $error->getMessage());
 }

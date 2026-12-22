@@ -141,25 +141,27 @@ function suiteAcceptanceRows($root, array $rows, array $modes)
     foreach ($rules as $key => $entries) {
         list($framework, $mode) = explode('/', $key, 2);
         foreach ($entries as $id => $rule) {
-            $actions = array_intersect_key($rule, array_flip(array('exclude', 'replace', 'fixtures', 'variant')));
-            if (count($actions) !== 1 || empty($rule['reason']) || !isset($modes[$mode], $byId[$id])
+            $actions = array_diff_key($rule, array('reason' => true));
+            if (count($actions) !== 1 || array_diff_key($actions, array('exclude' => true, 'replace' => true, 'variant' => true))
+                || empty($rule['reason']) || !isset($modes[$mode], $byId[$id])
                 || $byId[$id]['framework'] !== $framework
                 || !in_array($modes[$mode], $byId[$id]['modes'], true)) {
                 throw new RuntimeException('验收范围规则与用例清单不一致：' . $key . '/' . $id);
             }
-            if (isset($rule['replace'])) {
+            if (array_key_exists('replace', $actions)) {
                 $target = $rule['replace'];
-                if ($id === $target || isset($targets[$target]) || !isset($byId[$target])
+                if (!is_string($target) || $id === $target || isset($targets[$target]) || !isset($byId[$target])
                     || $byId[$target]['framework'] !== $framework
                     || $byId[$target]['modes'] !== array($modes[$mode])
                     || $byId[$target]['execution'] !== 'integration' || isset($entries[$target])) {
                     throw new RuntimeException('验收替代用例不匹配：' . $key . '/' . $id);
                 }
                 $targets[$target] = true;
-            } elseif (isset($rule['exclude']) && $rule['exclude'] !== true) {
-                throw new RuntimeException('验收排除值必须为 true：' . $id);
-            } elseif (!isset($rule['exclude']) && $byId[$id]['execution'] !== 'integration') {
-                throw new RuntimeException('只可收窄独立测试子场景：' . $id);
+            } elseif (array_key_exists('exclude', $actions)) {
+                if ($rule['exclude'] !== true) throw new RuntimeException('验收排除值必须为 true：' . $id);
+            } elseif (!is_string($rule['variant']) || preg_match('/\A[a-z0-9][a-z0-9-]*\z/', $rule['variant']) !== 1
+                || $byId[$id]['execution'] !== 'integration') {
+                throw new RuntimeException('验收子场景不匹配：' . $id);
             }
         }
     }
@@ -184,7 +186,7 @@ function suiteAcceptanceRows($root, array $rows, array $modes)
                 $selected['kind'] = $row['kind'];
                 $selected['replaces_official'] = $row['id'];
             } else {
-                $selected['acceptance_selection'] = array_diff_key($rule, array('reason' => true));
+                $selected['acceptance_selection'] = array('variant' => $rule['variant']);
             }
             $selected['modes'] = array($display);
             $accepted[] = $selected;

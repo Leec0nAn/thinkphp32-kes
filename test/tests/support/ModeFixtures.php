@@ -94,8 +94,7 @@ trait ModeFixtures
         }
         if (is_object($value)) {
             if ($value instanceof \PDO || $value instanceof \PDOStatement) return array('php_type'=>'object','class'=>get_class($value));
-            if (method_exists($value,'toArray')) $data=$value->toArray();
-            elseif ($value instanceof \Traversable) $data=iterator_to_array($value);
+            if ($value instanceof \Traversable) $data=iterator_to_array($value);
             else $data=get_object_vars($value);
             return array('php_type'=>'object','class'=>get_class($value),'value'=>$this->modeEncode($data));
         }
@@ -138,15 +137,12 @@ trait ModeFixtures
         } catch (\Exception $e) {
             $this->modeRecord('error:'.$tag,array('class'=>get_class($e),'category'=>$this->modeErrorCategory($e),'code'=>$e->getCode(),'message'=>$e->getMessage()));
             $this->modeDiagnostics($tag);throw $e;
-        } catch (\Throwable $e) {
-            $this->modeRecord('error:'.$tag,array('class'=>get_class($e),'category'=>$this->modeErrorCategory($e),'code'=>$e->getCode(),'message'=>$e->getMessage()));
-            $this->modeDiagnostics($tag);throw $e;
         }
     }
 
     private function modeErrorCategory($error)
     {
-        if ($error instanceof \Error || $error instanceof \BadMethodCallException) return 'programming_error';
+        if ($error instanceof \BadMethodCallException) return 'programming_error';
         if ($error instanceof \PDOException || strpos(get_class($error),'PDOException')!==false
             || preg_match('/SQLSTATE|ORA-[0-9]+/i',$error->getMessage())) return 'database_error';
         return 'other_error';
@@ -163,11 +159,9 @@ trait ModeFixtures
 
     protected function modeRows($rows)
     {
-        if (is_object($rows) && method_exists($rows,'toArray')) $rows=$rows->toArray();
         if (!is_array($rows)) return $rows;
         $out=array();
         foreach ($rows as $row) {
-            if (is_object($row) && method_exists($row,'toArray')) $row=$row->toArray();
             if (!is_array($row)) { $out[]=$row;continue; }
             $next=array();foreach ($row as $key=>$value) {
                 if (is_resource($value) && get_resource_type($value)==='stream') {

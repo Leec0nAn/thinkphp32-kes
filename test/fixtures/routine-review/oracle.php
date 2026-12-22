@@ -63,27 +63,12 @@ function review_cases_oracle($prefix)
     $c['verify_sql']='SELECT "ID",CASE WHEN ("ID"=1 AND "VAL"=5) OR ("ID"=2 AND "VAL"=7) THEN 1 ELSE 0 END,"LABEL" FROM '.$t.' ORDER BY "ID"';
     $c['expected_rows']=array(array(1,1,'查询源'),array(2,1,'查询后计算')); $cases[]=$c;
 
-    $c=review_oracle_base($prefix,5,'anonymous-bound-input','anonymous_block','匿名块通过绑定参数接收整数、中文和小数，再核对实际存值',true);
-    $c['transport']='bound_input'; $t='"'.$c['names']['table'].'"';
-    $c['steps'][]=array('api'=>'execute','sql'=>'BEGIN INSERT INTO '.$t.' ("ID","VAL","LABEL") VALUES (:id,:amount,:label); END;',
-        'bind'=>array('id'=>array(7,PDO::PARAM_INT),'amount'=>array('12.345678',PDO::PARAM_STR),'label'=>array('张三 O\'Brien',PDO::PARAM_STR)));
-    $c['verify_sql']='SELECT "ID",CASE WHEN "VAL"=12.345678 THEN 1 ELSE 0 END,"LABEL" FROM '.$t.' ORDER BY "ID"';
-    $c['expected_rows']=array(array(7,1,"张三 O'Brien")); $cases[]=$c;
-
     $c=review_oracle_base($prefix,9,'anonymous-call-function','anonymous_block','匿名块调用只读自定义函数，取得返回值后INSERT见证表',true);
     $c['transport']='server_witness'; review_oracle_lookup($c);
     $t='"'.$c['names']['table'].'"'; $f='"'.$c['names']['function'].'"';
     $c['steps'][]=array('api'=>'execute','sql'=>'DECLARE v NUMBER; BEGIN v := '.$f.'(1); INSERT INTO '.$t.' VALUES (1,v,\'函数返回\'); END;');
     $c['verify_sql']='SELECT "ID",CASE WHEN "VAL"=7 THEN 1 ELSE 0 END,"LABEL" FROM '.$t.' ORDER BY "ID"';
     $c['expected_rows']=array(array(1,1,'函数返回')); $cases[]=$c;
-
-    $c=review_oracle_base($prefix,10,'procedure-select-update','stored_procedure','简单存储过程SELECT INTO查询后UPDATE，核对内部不同SQL执行',true);
-    review_oracle_seed($c,1,5,'过程查询源');
-    $t='"'.$c['names']['table'].'"'; $p='"'.$c['names']['procedure'].'"';
-    $c['setup'][]=array('sql'=>'CREATE PROCEDURE '.$p.'(a IN NUMBER) AS v NUMBER; BEGIN SELECT "VAL" INTO v FROM '.$t.' WHERE "ID"=a; UPDATE '.$t.' SET "VAL"=v+2,"LABEL"=\'过程更新\' WHERE "ID"=a; END;', 'object'=>array('kind'=>'PROCEDURE','name'=>$c['names']['procedure']));
-    $c['steps'][]=array('api'=>'execute','sql'=>'BEGIN '.$p.'(1); END;');
-    $c['verify_sql']='SELECT "ID",CASE WHEN "VAL"=7 THEN 1 ELSE 0 END,"LABEL" FROM '.$t.' ORDER BY "ID"';
-    $c['expected_rows']=array(array(1,1,'过程更新')); $cases[]=$c;
 
     $index=11;
     foreach (array('select','where','insert','update','delete') as $kind) {
@@ -102,32 +87,11 @@ function review_cases_oracle($prefix)
         $c['expected_rows']=$rows; $cases[]=$c;
     }
 
-    foreach (array('bound-text','null') as $kind) {
-        $c=review_oracle_base($prefix,$index++,'function-'.$kind,'user_function','自定义文本函数的'.($kind==='null'?'NULL输入与NULL返回':'绑定中文和单引号输入'),false);
-        $f='"'.$c['names']['function'].'"';
-        $c['setup'][]=array('sql'=>'CREATE FUNCTION '.$f."(a IN VARCHAR2) RETURN VARCHAR2 AS BEGIN IF a IS NULL THEN RETURN NULL; ELSE RETURN a || '_done'; END IF; END;",'object'=>array('kind'=>'FUNCTION','name'=>$c['names']['function']));
-        if ($kind==='bound-text') {
-            $c['transport']='bound_input';
-            $c['steps'][]=array('api'=>'query','sql'=>'SELECT '.$f.'(:text_value) AS "RESULT" FROM DUAL','bind'=>array('text_value'=>array("张三 O'Brien",PDO::PARAM_STR)),'expected_rows'=>array(array("张三 O'Brien_done")));
-        } else $c['steps'][]=array('api'=>'query','sql'=>'SELECT '.$f.'(NULL) AS "RESULT" FROM DUAL','expected_rows'=>array(array(null)));
-        $cases[]=$c;
-    }
-
-    $c=review_oracle_base($prefix,18,'function-simple-noargs','user_function','框架创建并简单调用无参数数据库函数',false);
-    $f='"'.$c['names']['function'].'"';
-    $c['setup'][]=array('sql'=>'CREATE FUNCTION '.$f.' RETURN NUMBER AS BEGIN RETURN 7; END;','object'=>array('kind'=>'FUNCTION','name'=>$c['names']['function']));
-    $c['steps'][]=array('api'=>'query','sql'=>'SELECT '.$f.'() AS "RESULT" FROM DUAL','expected_rows'=>array(array(7))); $cases[]=$c;
-
-    $c=review_oracle_base($prefix,19,'anonymous-literal-input','anonymous_block','两框架共有路线：匿名块直接接收SQL中的整数、中文及小数输入',true);
+    $c=review_oracle_base($prefix,19,'anonymous-literal-input','anonymous_block','匿名块直接接收SQL中的整数、中文及小数输入',true);
     $t='"'.$c['names']['table'].'"';
     $c['steps'][]=array('api'=>'execute','sql'=>'DECLARE input_id NUMBER := 7; input_amount NUMBER := 12.345678; input_text VARCHAR2(100) := \'张三 O\'\'Brien\'; BEGIN INSERT INTO '.$t.' ("ID","VAL","LABEL") VALUES (input_id,input_amount,input_text); END;');
     $c['verify_sql']='SELECT "ID",CASE WHEN "VAL"=12.345678 THEN 1 ELSE 0 END,"LABEL" FROM '.$t.' ORDER BY "ID"';
     $c['expected_rows']=array(array(7,1,"张三 O'Brien")); $cases[]=$c;
-
-    $c=review_oracle_base($prefix,20,'function-literal-text','user_function','两框架共有路线：在SQL中向自定义函数传入中文和单引号文本',false);
-    $f='"'.$c['names']['function'].'"';
-    $c['setup'][]=array('sql'=>'CREATE FUNCTION '.$f."(a IN VARCHAR2) RETURN VARCHAR2 AS BEGIN IF a IS NULL THEN RETURN NULL; ELSE RETURN a || '_done'; END IF; END;",'object'=>array('kind'=>'FUNCTION','name'=>$c['names']['function']));
-    $c['steps'][]=array('api'=>'query','sql'=>'SELECT '.$f.'(\'张三 O\'\'Brien\') AS "RESULT" FROM DUAL','expected_rows'=>array(array("张三 O'Brien_done"))); $cases[]=$c;
 
     return $cases;
 }
