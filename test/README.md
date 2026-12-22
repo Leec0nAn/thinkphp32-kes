@@ -33,11 +33,7 @@ curl -fL https://phar.phpunit.de/phpunit-5.7.27.phar \
 
 ## 运行测试
 
-在 VS Code 中打开 `test/`，选择「终端 → 运行任务」，执行「金仓测试：运行全部交付用例」或「金仓测试：运行指定测试类」。指定测试类时，选择兼容模式并输入测试类名。
-
-测试结果保存在 `results/`。用例与测试类的对应关系见 [PLAN-INDEX.md](PLAN-INDEX.md)。
-
-也可在 `test/` 目录运行：
+在 `test/` 目录打开终端，执行以下命令：
 
 ```bash
 # 运行全部交付用例
@@ -47,3 +43,5 @@ runners/php56 runtime/installed/composer/composer-2.2.phar test
 runners/php56 runners/run_phpunit.php --run --delivery \
   --framework thinkphp3.2.5 --mode mysql --class ConnectionLifecycleTest
 ```
+
+指定测试类时，填写数据库模式及类名。用例与测试类的对应关系见 [PLAN-INDEX.md](PLAN-INDEX.md)。测试结果保存在 `results/`。

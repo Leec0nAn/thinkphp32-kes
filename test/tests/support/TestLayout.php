@@ -44,16 +44,4 @@ class TestLayout
         }
         return $path;
     }
-
-    public static function isOfficialCoreFile($path)
-    {
-        $path = realpath($path);
-        if (false === $path) return false;
-        $data = self::data();
-        foreach ($data['files'] as $entry) {
-            if ($entry['role'] === 'core' && $entry['framework'] === 'thinkorm4'
-                && realpath(self::currentPath($entry['new'], $data)) === $path) return true;
-        }
-        return false;
-    }
 }

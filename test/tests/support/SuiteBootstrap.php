@@ -76,8 +76,8 @@ class Bootstrap
     public static function driverGuard()
     {
         $version = PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION;
-        $expected = array('5.6' => '27d910e5e986befe1460751e6bc95a153f03ed7900fe69a5d3f94a0358f325b3', '8.0' => 'ff3fcc51bb3f28e4ca63a9064b87aa237e5a954e8e8556d5defe3b1b4f55b255');
-        if (!isset($expected[$version]) || PHP_ZTS || !extension_loaded('pdo_kdb')) throw new EnvironmentException('Expected PHP5.6/8.0 NTS with the supplied current PDO_KDB');
+        $expected = '27d910e5e986befe1460751e6bc95a153f03ed7900fe69a5d3f94a0358f325b3';
+        if ($version !== '5.6' || PHP_ZTS || !extension_loaded('pdo_kdb')) throw new EnvironmentException('Expected PHP5.6 NTS with the supplied current PDO_KDB');
         $mapped = array();
         foreach (file('/proc/self/maps') as $line) {
             if (preg_match('~(/[^ ]*(?:pdo_kdb|libkci)[^ ]*)~', $line, $match)) $mapped[trim($match[1])] = true;
@@ -85,7 +85,7 @@ class Bootstrap
         $result = array();
         foreach (array_keys($mapped) as $path) {
             $hash = hash_file('sha256', $path);
-            $wanted = basename($path) === 'pdo_kdb.so' ? $expected[$version] : '0a242ddc4fe55728ddd5966d3d158aa9b1bc5db4d36a9ca651d13177e503a3ff';
+            $wanted = basename($path) === 'pdo_kdb.so' ? $expected : '0a242ddc4fe55728ddd5966d3d158aa9b1bc5db4d36a9ca651d13177e503a3ff';
             if ($hash !== $wanted) throw new EnvironmentException('Wrong driver/library fingerprint: ' . $path);
             $result[$path] = $hash;
         }
@@ -96,7 +96,6 @@ class Bootstrap
     {
         $paths = array(
             'thinkphp_base' => dirname(self::root()) . '/ThinkPHP',
-            'thinkorm' => dirname(self::root()),
             'deps' => self::root() . '/vendor',
         );
         $autoThinkphpBase = true;
@@ -127,66 +126,41 @@ class Bootstrap
                 }
             }
         }
-        // 三组对照的原框架分支只加载干净基线；默认测试仍使用正式适配工程。
-        if (self::sourceVariant()==='original') $paths['thinkorm']=self::root().'/baselines/upstream/thinkorm4';
         return $paths;
     }
     public static function loadFramework($framework)
     {
-        if (self::$loaded && self::$loaded !== $framework) throw new \RuntimeException('Each framework must run in its own PHP process');
+        if ($framework !== 'thinkphp3.2.5') throw new \InvalidArgumentException('Unknown framework: ' . $framework);
         if (self::$loaded) return;
         $paths = self::paths();
-        if ($framework === 'thinkphp3.2.5') {
-            if (PHP_MAJOR_VERSION !== 5 || PHP_MINOR_VERSION !== 6) throw new EnvironmentException('ThinkPHP 3.2.5 requires the PHP5.6 test runtime');
-            defined('EXT') or define('EXT', '.class.php');
-            defined('LIB_PATH') or define('LIB_PATH', $paths['thinkphp_base'] . '/Library/');
-            defined('APP_DEBUG') or define('APP_DEBUG', false);
-            defined('MEMORY_LIMIT_ON') or define('MEMORY_LIMIT_ON', false);
-            $original=self::sourceVariant()==='original';
-            if (!$original) {
-                $autoload = self::root() . '/vendor/autoload.php';
-                if (!is_readable($autoload)) {
-                    throw new EnvironmentException('Run composer install in test/ to generate the local adapter autoloader');
-                }
-                require_once $autoload;
+        if (PHP_MAJOR_VERSION !== 5 || PHP_MINOR_VERSION !== 6) throw new EnvironmentException('ThinkPHP 3.2.5 requires the PHP5.6 test runtime');
+        defined('EXT') or define('EXT', '.class.php');
+        defined('LIB_PATH') or define('LIB_PATH', $paths['thinkphp_base'] . '/Library/');
+        defined('APP_DEBUG') or define('APP_DEBUG', false);
+        defined('MEMORY_LIMIT_ON') or define('MEMORY_LIMIT_ON', false);
+        $original=self::sourceVariant()==='original';
+        if (!$original) {
+            $autoload = self::root() . '/vendor/autoload.php';
+            if (!is_readable($autoload)) {
+                throw new EnvironmentException('Run composer install in test/ to generate the local adapter autoloader');
             }
-            spl_autoload_register(function ($class) use ($original) {
-                if (strpos($class, 'Think\\') !== 0) return;
-                if (strpos($class, 'Think\\Db\\Driver\\Kingbase') === 0) {
-                    if ($original) throw new \RuntimeException('Original-framework branch must not load Kingbase classes');
-                    // 适配类由测试工程的 Composer 自动加载器从本仓库 ThinkPHP/Library/ 加载。
-                    return;
-                }
-                $file = LIB_PATH . str_replace('\\', '/', $class) . '.class.php';
-                if (is_file($file)) require_once $file;
-            }, true, true);
-            if (!is_file($paths['thinkphp_base'] . '/Common/functions.php')) {
-                throw new EnvironmentException('ThinkPHP 3.2.5 source not found. Set thinkphp_base in config/source-paths.json to its ThinkPHP directory.');
+            require_once $autoload;
+        }
+        spl_autoload_register(function ($class) use ($original) {
+            if (strpos($class, 'Think\\') !== 0) return;
+            if (strpos($class, 'Think\\Db\\Driver\\Kingbase') === 0) {
+                if ($original) throw new \RuntimeException('Original-framework branch must not load Kingbase classes');
+                // 适配类由测试工程的 Composer 自动加载器从本仓库 ThinkPHP/Library/ 加载。
+                return;
             }
-            require_once $paths['thinkphp_base'] . '/Common/functions.php';
-            \C('DB_FIELDS_CACHE', false); \C('DB_BIND_PARAM', true); \C('DB_DEBUG', false);
-        } elseif ($framework === 'thinkorm4') {
-            if (PHP_MAJOR_VERSION !== 8 || PHP_MINOR_VERSION !== 0) throw new EnvironmentException('ThinkORM 4 requires the PHP8.0 test runtime');
-            spl_autoload_register(function ($class) use ($paths) {
-                $deps = $paths['deps'];
-                $maps = array('think\\' => array($paths['thinkorm'] . '/src', $deps . '/topthink/think-helper/src', $deps . '/topthink/think-validate/src', $deps . '/topthink/think-container/src'),
-                    'Psr\\Log\\' => array($deps . '/psr/log/src'), 'Psr\\SimpleCache\\' => array($deps . '/psr/simple-cache/src'), 'Psr\\Container\\' => array($deps . '/psr/container/src'));
-                foreach ($maps as $prefix => $dirs) {
-                    if (strpos($class, $prefix) !== 0) continue;
-                    foreach ($dirs as $dir) {
-                        $file = $dir . '/' . str_replace('\\', '/', substr($class, strlen($prefix))) . '.php';
-                        if (is_file($file)) { require_once $file; return; }
-                    }
-                }
-            }, true, true);
-            if (!is_file($paths['deps'] . '/topthink/think-helper/src/helper.php')) {
-                throw new EnvironmentException('Install the framework Composer dependencies or set deps in config/source-paths.json');
-            }
-            require_once $paths['deps'] . '/topthink/think-helper/src/helper.php';
-            require_once $paths['thinkorm'] . '/stubs/load_stubs.php';
-            require_once $paths['thinkorm'] . '/src/helper.php';
-            require_once __DIR__ . '/OrmFixtureModel.php';
-        } else throw new \InvalidArgumentException('Unknown framework: ' . $framework);
+            $file = LIB_PATH . str_replace('\\', '/', $class) . '.class.php';
+            if (is_file($file)) require_once $file;
+        }, true, true);
+        if (!is_file($paths['thinkphp_base'] . '/Common/functions.php')) {
+            throw new EnvironmentException('ThinkPHP 3.2.5 source not found. Set thinkphp_base in config/source-paths.json to its ThinkPHP directory.');
+        }
+        require_once $paths['thinkphp_base'] . '/Common/functions.php';
+        \C('DB_FIELDS_CACHE', false); \C('DB_BIND_PARAM', true); \C('DB_DEBUG', false);
         self::$loaded = $framework;
     }
 }

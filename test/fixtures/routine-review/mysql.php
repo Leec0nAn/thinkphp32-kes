@@ -159,29 +159,5 @@ function review_cases_mysql($backend, $prefix)
     $c['reason'] = 'Native MySQL does not provide Oracle-style top-level PL/SQL anonymous blocks; routine BEGIN...END is a procedure body, not a standalone anonymous-block API.';
     $cases[] = $c;
 
-    foreach (array(
-        'mysql-call-named-in' => '单条 CALL 使用两个命名 IN 参数写入',
-        'mysql-call-positional-in' => '单条 CALL 使用两个问号 IN 参数写入',
-        'mysql-call-hash-comment' => '单条 CALL 尾部的井号注释不是参数来源',
-    ) as $id => $description) {
-        list($c, $s) = $base($id, 'procedure_bound_input', $description);
-        $t = $s . 'T'; $p = $s . 'P';
-        $c['frameworks'] = array('orm');
-        $c['setup'] = array($plainTable($t), $object('PROCEDURE', $p,
-            'CREATE PROCEDURE `' . $p . '`(IN p_id INT,IN p_label VARCHAR(100)) BEGIN INSERT INTO `'
-            . $t . '` (`id`,`label`) VALUES (p_id,p_label); END'));
-        $named = $id === 'mysql-call-named-in';
-        $sql = 'CALL `' . $p . '`(' . ($named ? ':input_id, :input_label' : '?, ?') . ')';
-        if ($id === 'mysql-call-hash-comment') $sql .= ' # 返回写入 $9' . "\n";
-        $idValue = array(7, PDO::PARAM_INT);
-        $labelValue = array('绑定文本', PDO::PARAM_STR);
-        $c['steps'][] = array('api' => 'execute', 'sql' => $sql, 'bind' => $named
-            ? array('input_id' => $idValue, 'input_label' => $labelValue)
-            : array($idValue, $labelValue));
-        $c['verify_sql'] = 'SELECT `id`,`label` FROM `' . $t . '` ORDER BY `id`';
-        $c['expected_rows'] = array(array('7', '绑定文本'));
-        $cases[] = $c;
-    }
-
     return $cases;
 }

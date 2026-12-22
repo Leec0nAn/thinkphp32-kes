@@ -62,12 +62,6 @@ function review_cases_sqlserver($backend, $prefix)
     $c['steps'][] = array('api' => 'execute', 'sql' => 'DECLARE @total INT; BEGIN SET @total=10; EXEC ' . $q($p) . ' @step=5,@total=@total OUTPUT; INSERT INTO ' . $q($t) . " ([id],[label],[amount]) VALUES (99,N'输出见证',@total); END;");
     $verify($c, $t, array(array('15', '过程写入', '15'), array('99', '输出见证', '15'))); $cases[] = $c;
 
-    list($c, $t, $p) = $new(9, 'procedure-inout-dml-php', 'procedure_parameters_dml', '同类IN/OUTPUT过程同时验证实际DML与PHP变量直接回写');
-    $c['transport'] = 'php_variable'; $c['frameworks'] = array('orm');
-    $c['setup'] = array($table($t), $proc($p, '@step INT,@total INT OUTPUT', 'SET @total=@total+@step; INSERT INTO ' . $q($t) . " ([id],[label],[amount]) VALUES (@total,N'过程写入',@total);"));
-    $c['steps'][] = array('api' => 'out_bind', 'sql' => '{CALL ' . $q($p) . '(?,?)}', 'bind' => array(0 => 5), 'out_spec' => array(1 => array('value' => 10, 'type' => 'int', 'length' => 100)), 'expected_out' => array(1 => '15'));
-    $verify($c, $t, array(array('15', '过程写入', '15'))); $cases[] = $c;
-
     // A scalar UDF reads its own fixture table; writes remain in caller SQL.
     $lookupSetup = function ($t, $f) use ($table, $seed, $obj, $q) {
         return array($table($t), $seed($t), $obj('FUNCTION', $f, 'CREATE FUNCTION ' . $q($f) . '(@id INT) RETURNS INT AS BEGIN DECLARE @value INT; SELECT @value=CAST([amount] AS INT) FROM ' . $q($t) . ' WHERE [id]=@id; RETURN @value; END;'));
@@ -122,15 +116,6 @@ function review_cases_sqlserver($backend, $prefix)
     $c['steps'][] = array('api' => 'execute', 'sql' => 'UPDATE ' . $q($t) . " SET [payload]=JSON_MODIFY([payload],'$.city',N'shanghai') WHERE [id]=1");
     $c['verify_sql'] = 'SELECT JSON_VALUE([payload],\'$.city\') AS [city],ISJSON([payload]) AS [is_json] FROM ' . $q($t) . ' WHERE [id]=1';
     $c['expected_rows'] = array(array('shanghai', '1')); $cases[] = $c;
-
-    list($c, $t, $p) = $new(19, 'sqlserver-exec-named-in', 'procedure_bound_input',
-        '单条 SQL Server EXEC 绑定整数和文本 IN 参数，由独立连接核对存值');
-    $c['frameworks'] = array('orm');
-    $c['setup'] = array($table($t), $proc($p, '@id INT,@label NVARCHAR(100)',
-        'INSERT INTO ' . $q($t) . ' ([id],[label],[amount]) VALUES (@id,@label,12);'));
-    $c['steps'][] = array('api' => 'execute', 'sql' => 'EXEC ' . $q($p) . ' :input_id, :input_label',
-        'bind' => array('input_id' => array(7, PDO::PARAM_INT), 'input_label' => array('绑定文本', PDO::PARAM_STR)));
-    $verify($c, $t, array(array('7', '绑定文本', '12'))); $cases[] = $c;
 
     return $cases;
 }

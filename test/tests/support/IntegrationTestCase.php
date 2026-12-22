@@ -207,9 +207,8 @@ abstract class IntegrationTestCase
             $this->recordLimitation('Database syntax boundary',array('fixture'=>$id,'reason'=>isset($selected['reason']) ? $selected['reason'] : 'Unsupported original form'));
             $this->assertTrue(true,'Boundary fixture explicitly declared'); return;
         }
-        $short=$this->frameworkName==='thinkorm4' ? 'orm' : 'tp32';
-        if (isset($selected['frameworks']) && !in_array($short,$selected['frameworks'],true)) $this->notApplicable('Original framework does not expose this fixture interface');
-        if ($short==='tp32') foreach ($selected['steps'] as $step) {
+        if (isset($selected['frameworks']) && !in_array('tp32',$selected['frameworks'],true)) $this->notApplicable('Original framework does not expose this fixture interface');
+        foreach ($selected['steps'] as $step) {
             if ($step['api']==='out_bind' || (in_array($step['api'],array('execute','query'),true) && !empty($step['bind']))) {
                 $this->notApplicable('ThinkPHP 3.2.5 raw interfaces do not expose binding arrays or PHP OUT write-back');
             }
@@ -236,21 +235,9 @@ abstract class IntegrationTestCase
         }
         $delayedFailures=array(); $channelChecks=array();
         foreach ($selected['steps'] as $step) {
-            $expectedError=!empty($step['expected_error']); $caught=false; $statement=null;
+            $expectedError=!empty($step['expected_error']); $caught=false;
             try {
-                if ($step['api']==='out_bind') {
-                    $vars=isset($step['bind']) ? $step['bind'] : array(); $outputs=array(); $bind=array();
-                    foreach ($vars as $name=>&$value) $bind[$name]=array(&$value,is_int($value)?\PDO::PARAM_INT:($value===null?\PDO::PARAM_NULL:\PDO::PARAM_STR));
-                    unset($value);
-                    foreach ($step['out_spec'] as $name=>$spec) {
-                        $outputs[$name]=$spec['value'];
-                        $bind[$name]=array(&$outputs[$name],($spec['type']==='int'?\PDO::PARAM_INT:\PDO::PARAM_STR)|\PDO::PARAM_INPUT_OUTPUT,$spec['length']);
-                    }
-                    $statement=$c->connection()->getPDOStatement($step['sql'],$bind,true,true);
-                    if ($mode==='sqlserver') $statement->closeCursor();
-                    $this->log('PHP_OUTPUTS',$outputs);
-                    $this->assertSame($this->comparable($step['expected_out']),$this->comparable($outputs),'PHP output variable values');
-                } elseif ($step['api']==='query') {
+                if ($step['api']==='query') {
                     $rows=$c->query($step['sql'],isset($step['bind'])?$step['bind']:array());
                     if (isset($step['expected_rows'])) $this->assertSame($this->comparable($step['expected_rows']),$this->comparable($this->numericRows($rows)),'Query values');
                     if (array_key_exists('expected_decimal_scalar',$step)) $this->assertExactDecimalScalar($step['expected_decimal_scalar'],$rows);
@@ -269,7 +256,6 @@ abstract class IntegrationTestCase
             }
             $this->log('PDO_DIAGNOSTIC',$c->rawPDO()->errorInfo());
             $channelChecks[]=array($expectedError,$caught,$expectedError?'Required execution error was reported':'Call must not report an execution error');
-            if ($statement instanceof \PDOStatement) $statement->closeCursor();
             $c->releaseStatement();
         }
         foreach (array('verify_sql','observe_sql') as $key) if (isset($selected[$key])) {
