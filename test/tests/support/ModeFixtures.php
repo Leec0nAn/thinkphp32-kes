@@ -15,16 +15,13 @@ trait ModeFixtures
         if (!defined(get_class($this).'::TEST_MODE') || $this->mode()!==constant(get_class($this).'::TEST_MODE')) {
             $this->notApplicable('本测试类固定用于其声明的数据库模式');
         }
-        if (Bootstrap::sourceVariant()==='original' && $this->backend()!=='native') {
-            throw new \InvalidArgumentException('Original source is only compared with its native database');
-        }
         $this->context()->rawPDO();
     }
 
     protected function modeField($field) { return $this->mode()==='oracle'?strtoupper($field):$field; }
     protected function modeQ($field) { return $this->context()->quoteIdentifier($this->modeField($field)); }
     protected function modeTable($table) { return $this->context()->tableQuery($table); }
-    protected function modeModel($table,$extra=array()) { return $this->context()->makeModel($table,$extra); }
+    protected function modeModel($table) { return $this->context()->makeModel($table); }
 
     protected function modeModelConfig()
     {
@@ -33,7 +30,7 @@ trait ModeFixtures
             'DB_NAME'=>$c['database'],'DB_USER'=>$c['username'],'DB_PWD'=>$c['password'],
             'DB_PREFIX'=>'','DB_CHARSET'=>$c['charset'],'DB_PARAMS'=>$c['params'],
             'DB_DEBUG'=>false,'DB_FIELDS_CACHE'=>false,'DB_KDB_MODE'=>$this->mode());
-        if (!empty($c['dsn']) || ($this->backend()==='native' && $this->mode()==='sqlserver')) $config['DB_DSN']=$this->context()->dsn();
+        if (!empty($c['dsn'])) $config['DB_DSN']=$this->context()->dsn();
         return $config;
     }
 
@@ -250,11 +247,9 @@ trait ModeFixtures
             $reflection=new \ReflectionClass($class);$file=$reflection->getFileName();
             $facts['classes'][]=array('class'=>$class,'file'=>$file,'sha256'=>hash_file('sha256',$file));
         }
-        if (Bootstrap::sourceVariant()==='adapted') {
-            $entry='Think\\Db\\Driver\\Kingbase';
-            $facts['adapter_entry_available']=class_exists($entry);
-            if ($facts['adapter_entry_available']) $facts['adapter_entry_file']=(new \ReflectionClass($entry))->getFileName();
-        }
+        $entry='Think\\Db\\Driver\\Kingbase';
+        $facts['adapter_entry_available']=class_exists($entry);
+        if ($facts['adapter_entry_available']) $facts['adapter_entry_file']=(new \ReflectionClass($entry))->getFileName();
         try { $facts['server_version']=$pdo->getAttribute(\PDO::ATTR_SERVER_VERSION); } catch (\Exception $e) {}
         $this->log('SOURCE_AND_CONNECTION',$facts);
         return $facts;

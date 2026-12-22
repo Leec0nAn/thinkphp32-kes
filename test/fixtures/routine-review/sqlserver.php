@@ -1,9 +1,9 @@
 <?php
-// SQL Server review matrix: original SQL on native and Kingbase, PHP 5.6 compatible.
+// SQL Server 兼容模式专项用例，使用原 SQL，兼容 PHP 5.6。
 // BEGIN/END below is a T-SQL batch, not an Oracle PL/SQL anonymous block.
 // JSON_MODIFY/JSON_VALUE are SQL Server functions; JSON_INSERT is not substituted.
 // https://learn.microsoft.com/en-us/sql/t-sql/functions/json-modify-transact-sql
-function review_cases_sqlserver($backend, $prefix)
+function review_cases_sqlserver($prefix)
 {
     if (!preg_match('/^RP[A-F0-9]{10}$/D', $prefix)) throw new InvalidArgumentException('Unsafe review prefix');
     $cases = array();

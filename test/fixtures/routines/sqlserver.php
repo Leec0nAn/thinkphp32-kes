@@ -1,7 +1,7 @@
 <?php
 // Basic SQL Server procedure/function fixtures; compatible with PHP 5.6.
-// The same SQL and values are used for native SQL Server and Kingbase SQL Server mode.
-function routine_cases_sqlserver($backend, $prefix)
+// SQL Server 兼容模式使用原有 SQL Server 语法。
+function routine_cases_sqlserver($prefix)
 {
     if (!preg_match('/^RP[A-F0-9]{10}$/D', $prefix)) {
         throw new InvalidArgumentException('Expected a unique RP + ten hexadecimal fixture prefix');

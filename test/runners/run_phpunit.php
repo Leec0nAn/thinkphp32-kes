@@ -13,7 +13,7 @@ function suiteUsage()
     echo "用法：runners/php56 runners/run_phpunit.php --run\n";
     echo "  --framework thinkphp3.2.5 --mode mysql|oracle|sqlserver\n";
     echo "  [--group all|core|supplemental|adapter-points|framework-regression|non-requirement|stored-programs|core-modes-reference]\n";
-    echo "  [--class 类名] [--method 方法名] [--case 用例编号] [--backend kingbase|native]\n";
+    echo "  [--class 类名] [--method 方法名] [--case 用例编号]\n";
     echo "  --delivery：只执行金仓三种兼容模式的验收用例和子场景。\n";
     echo "  [--timeout 秒数] [--keep-objects]\n";
 }
@@ -21,7 +21,7 @@ function suiteUsage()
 function suiteOptions(array $arguments)
 {
     $flags = array('run', 'help', 'keep-objects', 'delivery');
-    $values = array('framework', 'mode', 'group', 'class', 'method', 'case', 'backend',
+    $values = array('framework', 'mode', 'group', 'class', 'method', 'case',
         'timeout');
     $options = array();
     for ($i = 1, $n = count($arguments); $i < $n; ++$i) {
@@ -50,7 +50,7 @@ function suiteOptions(array $arguments)
             throw new InvalidArgumentException('无法识别参数：--' . $name);
         }
     }
-    return $options + array('group' => 'all', 'backend' => 'kingbase', 'timeout' => '120');
+    return $options + array('group' => 'all', 'timeout' => '120');
 }
 
 function suiteJson($path)
@@ -61,16 +61,22 @@ function suiteJson($path)
     return $result;
 }
 
-function suiteRows($root, array $modes, array $frameworks)
+function suiteRows($root, array $modes)
 {
     $registry = suiteJson($root . '/tests/cases.json');
     $reference = suiteJson($root . '/tests/manifests/core-modes.json');
-    if ($registry['schema_version'] !== 2 || $reference['schema_version'] !== 1) {
+    if (!isset($registry['schema_version'], $registry['tests'], $reference['schema_version'], $reference['rows'])
+        || $registry['schema_version'] !== 2 || $reference['schema_version'] !== 1
+        || !is_array($registry['tests']) || !is_array($reference['rows'])) {
         throw new RuntimeException('用例清单版本不匹配');
     }
     $rows = $registry['tests'];
     foreach ($reference['rows'] as $row) {
-        $row['frameworks'] = array($frameworks[$row['framework']]);
+        if (!isset($row['framework'], $row['mode'], $row['class']) || $row['framework'] !== 'thinkphp3.2.5'
+            || !isset($modes[$row['mode']])) {
+            throw new RuntimeException('核心用例清单包含非 ThinkPHP 3.2.5 金仓用例');
+        }
+        $row['frameworks'] = array('ThinkPHP 3.2.5');
         $row['modes'] = array($modes[$row['mode']]);
         $row['klass'] = $row['class'];
         unset($row['class']);
@@ -78,6 +84,16 @@ function suiteRows($root, array $modes, array $frameworks)
         $row['kind'] = 'core';
         $row['execution'] = 'integration';
         $rows[] = $row;
+    }
+    $seen = array();
+    foreach ($rows as $row) {
+        if (!isset($row['id'], $row['framework'], $row['file'], $row['klass'], $row['method'], $row['modes'], $row['execution'])
+            || !is_string($row['id']) || $row['id'] === '' || isset($seen[$row['id']])
+            || $row['framework'] !== 'thinkphp3.2.5' || $row['execution'] !== 'integration'
+            || !is_array($row['modes']) || !$row['modes'] || array_diff($row['modes'], $modes)) {
+            throw new RuntimeException('用例清单存在重复编号或非 ThinkPHP 3.2.5 金仓用例');
+        }
+        $seen[$row['id']] = true;
     }
     return $rows;
 }
@@ -109,13 +125,6 @@ function suiteMatches(array $row, array $options, array $modes)
             return $options['group'] === (isset($row['package_role']) ? $row['package_role'] : $row['group']);
         default: return $options['group'] === $row['group'];
     }
-}
-
-function suiteDeliveryRows(array $rows)
-{
-    return array_values(array_filter($rows, function ($row) {
-        return (bool) array_intersect($row['modes'], array('MySQL', 'Oracle', 'SQL Server'));
-    }));
 }
 
 function suiteAcceptanceRows($root, array $rows, array $modes)
@@ -160,7 +169,7 @@ function suiteAcceptanceRows($root, array $rows, array $modes)
         $untouched = array();
         foreach ($row['modes'] as $display) {
             $mode = array_search($display, $modes, true);
-            if ($mode === false || $mode === 'pg') continue;
+            if ($mode === false) throw new RuntimeException('验收范围包含未知兼容模式：' . $display);
             $key = $row['framework'] . '/' . $mode;
             if (!isset($rules[$key][$row['id']])) {
                 $untouched[] = $display;
@@ -215,26 +224,22 @@ function suiteRun($root, array $rows, array $options)
     echo '[REPORT] ', $directory, PHP_EOL;
     $framework = $options['framework'];
     $mode = $options['mode'];
-    $backend = $options['backend'];
     $runtime = $root . '/runners/php56';
     $tests = $counts = array();
     $passed = true;
     foreach ($rows as $i => $row) {
         $item = $row;
-        $file = realpath(TestLayout::resolve($row['file']));
+        $file = TestLayout::resolve($row['file']);
         $prefix = str_pad($i + 1, 3, '0', STR_PAD_LEFT) . '-' . preg_replace('/[^A-Za-z0-9_.-]/', '_', $row['id']);
         $log = $directory . '/' . $prefix . '.log';
         $report = $directory . '/' . $prefix . '.json';
         if ($file === false || strpos($file, $root . '/tests/' . $framework . '/') !== 0) {
             $item['status'] = 'PROCESS_ERROR';
             $item['reason'] = '用例文件缺失或位于框架用例目录之外';
-        } elseif ($row['execution'] !== 'integration') {
-            $item['status'] = 'PROCESS_ERROR';
-            $item['reason'] = '无效的用例执行类型';
         } else {
             $command = array('/bin/bash', $runtime, $root . '/tests/support/run_case.php',
                 '--file=' . $file, '--method=' . $row['method'], '--mode=' . $mode,
-                '--backend=' . $backend, '--class=' . $row['klass'], '--framework=' . $framework,
+                '--class=' . $row['klass'], '--framework=' . $framework,
                 '--report=' . $report);
             if (isset($row['acceptance_selection'])) {
                 $command[] = '--acceptance-selection=' . json_encode($row['acceptance_selection']);
@@ -301,32 +306,23 @@ function suiteMain(array $argv)
     if (!isset($options['run'])) {
         throw new InvalidArgumentException('请指定 --run 运行用例');
     }
-    $modes = array('mysql' => 'MySQL', 'oracle' => 'Oracle', 'sqlserver' => 'SQL Server', 'pg' => 'PostgreSQL');
-    $frameworks = array('thinkphp3.2.5' => 'ThinkPHP 3.2.5');
-    foreach (array('framework' => array_keys($frameworks), 'mode' => array_keys($modes),
-        'group' => array('all', 'core', 'supplemental', 'adapter-points', 'framework-regression', 'non-requirement', 'stored-programs', 'core-modes-reference'),
-        'backend' => array('kingbase', 'native')) as $key => $valid) {
+    $modes = array('mysql' => 'MySQL', 'oracle' => 'Oracle', 'sqlserver' => 'SQL Server');
+    foreach (array('framework' => array('thinkphp3.2.5'), 'mode' => array_keys($modes),
+        'group' => array('all', 'core', 'supplemental', 'adapter-points', 'framework-regression', 'non-requirement', 'stored-programs', 'core-modes-reference')) as $key => $valid) {
         if (isset($options[$key]) && !in_array($options[$key], $valid, true)) {
             throw new InvalidArgumentException('无效参数值：--' . $key);
         }
     }
-    if (isset($options['run']) && (!isset($options['framework']) || !isset($options['mode']))) {
+    if (!isset($options['framework']) || !isset($options['mode'])) {
         throw new InvalidArgumentException('运行用例必须指定 --framework 和 --mode');
-    }
-    if (isset($options['mode']) && $options['mode'] === 'pg' && $options['backend'] !== 'kingbase') {
-        throw new InvalidArgumentException('PG 拒绝用例的目标只能是金仓');
-    }
-    if (isset($options['delivery']) && ($options['backend'] !== 'kingbase'
-        || (isset($options['mode']) && $options['mode'] === 'pg'))) {
-        throw new InvalidArgumentException('--delivery 只接受金仓 MySQL、Oracle、SQL Server');
     }
     if (!preg_match('/^[1-9][0-9]{0,5}$/D', $options['timeout'])) {
         throw new InvalidArgumentException('--timeout 必须是正整数（秒）');
     }
     $root = Bootstrap::root();
-    $rows = suiteRows($root, $modes, $frameworks);
+    $rows = suiteRows($root, $modes);
     if (isset($options['delivery'])) {
-        $rows = suiteAcceptanceRows($root, suiteDeliveryRows($rows), $modes);
+        $rows = suiteAcceptanceRows($root, $rows, $modes);
     }
     $rows = array_values(array_filter($rows, function ($row) use ($options, $modes) {
         return suiteMatches($row, $options, $modes);

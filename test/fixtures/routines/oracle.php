@@ -1,5 +1,5 @@
 <?php
-// Oracle-native syntax shared by native Oracle and Kingbase Oracle mode.
+// Oracle 兼容模式使用原有 Oracle 语法。
 // The definitions are test data only; including this file executes no SQL.
 // PHP 5.6 compatible. All object names are generated from a validated run prefix.
 
@@ -29,7 +29,7 @@ function routine_oracle_add_procedure(&$case, $parameters, $body)
     );
 }
 
-function routine_cases_oracle($backend, $prefix)
+function routine_cases_oracle($prefix)
 {
     if (!preg_match('/^[A-Z][A-Z0-9_]{5,17}$/D', $prefix)) {
         throw new InvalidArgumentException('Unsafe Oracle fixture prefix');

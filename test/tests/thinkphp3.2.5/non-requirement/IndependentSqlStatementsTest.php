@@ -91,9 +91,9 @@ class IndependentSqlStatementsTest extends \KingbaseTestSuite\Support\ThinkPHP32
         if ($this->backend() !== 'kingbase') $this->notApplicable('本类只验证金仓三个兼容模式的默认会话');
         $parent = $this->context();
         $config = $parent->config();
-        // 显式无 options 的 DSN 也避免 Oracle 独立连接辅助自动加列名设置。
+        // 使用不包含启动选项的 DSN，验证默认会话。
         $dsn = 'kdb:host=' . $config['hostname'] . ';port=' . $config['hostport'] . ';dbname=' . $config['database'];
-        $context = $parent->newContext(array('dsn' => $dsn, 'timezone' => ''));
+        $context = $parent->newContext(array('dsn' => $dsn));
         $this->assertSame($dsn, $context->dsn(), '默认会话测试不接受额外专项环境变量附加 DSN 启动选项');
         $this->assertSame('kdb', $context->rawPDO()->getAttribute(\PDO::ATTR_DRIVER_NAME), '实际框架连接必须使用 PDO_KDB');
         $this->assertSame('kdb', $context->observerPDO()->getAttribute(\PDO::ATTR_DRIVER_NAME), '独立连接必须使用 PDO_KDB');

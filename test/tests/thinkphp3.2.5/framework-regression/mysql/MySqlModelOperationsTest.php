@@ -88,7 +88,7 @@ class MySqlModelOperationsTest extends \KingbaseTestSuite\Support\ThinkPHP32Test
     }
     public function testValue()
     {
-        // 原模型getField读取标量，不宣称支持ThinkORM的valueWithAttr。
+        // 使用模型 getField() 读取标量。
         $this->assertSame('alice',$this->fixtureModel()->where(array('id'=>1))->getField('name'));
         $this->assertSame(40,(int)$this->fixtureModel()->where(array('id'=>3))->getField('age'));
     }

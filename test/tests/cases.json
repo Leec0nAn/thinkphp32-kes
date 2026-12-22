@@ -486,7 +486,7 @@
       "execution": "integration",
       "title": "按限定名、别名及同库三段表名读取字段",
       "section": "元数据与主键",
-      "sha256": "3d39720e1cfe3bb9140afbe80a11dd2be953f761b1bb8e373f8dc853474a866d",
+      "sha256": "f94187f85faffee7858a6fcec186d9f2e3acea615c92f851edc5bdf9f8db5c6b",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -1483,7 +1483,7 @@
       "execution": "integration",
       "title": "按配置加载Kingbase类",
       "section": "框架接入",
-      "sha256": "2370807b9b59e71da96df0509d16d11dfde0fbb8c4c464287f808d8c87592352",
+      "sha256": "c5f9ae9366126ee995bb9dd243b7d14f05a7d9cc7872582d611e12263051283b",
       "original_id": "2.1.1",
       "source_references": [],
       "package_role": "adapter-points"
@@ -1508,7 +1508,7 @@
       "execution": "integration",
       "title": "建立数据库连接",
       "section": "连接与会话",
-      "sha256": "61e6e2c9e56ef8926d45d967674d95b9eca32934916057008dc7775b2316b0e8",
+      "sha256": "f907eb6b6fd6a5f66f2717874fd6cfb1f9bfa13fdaa977eea2a857c80a3952f7",
       "original_id": "2.2.1",
       "source_references": [],
       "package_role": "adapter-points"
@@ -1559,7 +1559,7 @@
       "execution": "integration",
       "title": "关闭后重新建立连接",
       "section": "连接与会话",
-      "sha256": "61e6e2c9e56ef8926d45d967674d95b9eca32934916057008dc7775b2316b0e8",
+      "sha256": "f907eb6b6fd6a5f66f2717874fd6cfb1f9bfa13fdaa977eea2a857c80a3952f7",
       "original_id": "2.2.3",
       "source_references": [],
       "package_role": "adapter-points"
@@ -1893,7 +1893,7 @@
       "execution": "integration",
       "title": "SQL Server 字段约束及目录键大小写",
       "section": "元数据与主键",
-      "sha256": "3d39720e1cfe3bb9140afbe80a11dd2be953f761b1bb8e373f8dc853474a866d",
+      "sha256": "f94187f85faffee7858a6fcec186d9f2e3acea615c92f851edc5bdf9f8db5c6b",
       "original_id": "2.4.9",
       "source_references": [],
       "package_role": "adapter-points"
@@ -2078,7 +2078,7 @@
       "execution": "integration",
       "title": "Oracle字段查询返回值",
       "section": "事务与数据类型",
-      "sha256": "62d8098a07dc607184ba6cf811fe3d3047022838d44dd5aca791c25b72e24584",
+      "sha256": "0b22aa5ac951f5bef6d3172efb401e466802796a15ae858af967525a30d22dc2",
       "original_id": "2.5.8",
       "source_references": [],
       "package_role": "non-requirement",
@@ -2127,7 +2127,7 @@
       "execution": "integration",
       "title": "显式限定Schema的同名表元数据",
       "section": "元数据与主键",
-      "sha256": "3d39720e1cfe3bb9140afbe80a11dd2be953f761b1bb8e373f8dc853474a866d",
+      "sha256": "f94187f85faffee7858a6fcec186d9f2e3acea615c92f851edc5bdf9f8db5c6b",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -2158,7 +2158,7 @@
       "execution": "integration",
       "title": "未限定Schema的同名表元数据",
       "section": "元数据与主键",
-      "sha256": "3d39720e1cfe3bb9140afbe80a11dd2be953f761b1bb8e373f8dc853474a866d",
+      "sha256": "f94187f85faffee7858a6fcec186d9f2e3acea615c92f851edc5bdf9f8db5c6b",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -2673,7 +2673,7 @@
       "execution": "integration",
       "title": "检查MySQL独立匿名块调用限制",
       "section": "匿名块与语句批次",
-      "sha256": "1ed8778ca15694c131cd3a70208166c400749669c50c2bb2f8bfd32da748a396",
+      "sha256": "67a2f24ab0d7a5c9ecbf7c8e016e5acde2857fa1545ddd5153bd78d2668d655f",
       "original_id": "3.4.7",
       "source_references": [],
       "package_role": "non-requirement",
@@ -3728,7 +3728,7 @@
         ],
         "test_origin": "数据库能力与限制验证",
         "scope_note": "",
-        "backend_scope": "原生、金仓；以方法前置条件为准"
+        "backend_scope": "仅金仓；以方法前置条件为准"
       },
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
@@ -3753,7 +3753,7 @@
       "execution": "integration",
       "title": "一次提交两条独立 SELECT",
       "section": "存储程序与结果集",
-      "sha256": "0a9d4ac48258af9e92375c4a653b8bf67f433b9e0a7cf2b7b0e2b3fa4bcc32dc",
+      "sha256": "b6b71e802ea2f9a25c3bb8faf1e3d5b8aaa0e6d92238bb762e2814a3132898be",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -3793,7 +3793,7 @@
       "execution": "integration",
       "title": "一次提交两条独立 INSERT",
       "section": "存储程序与结果集",
-      "sha256": "0a9d4ac48258af9e92375c4a653b8bf67f433b9e0a7cf2b7b0e2b3fa4bcc32dc",
+      "sha256": "b6b71e802ea2f9a25c3bb8faf1e3d5b8aaa0e6d92238bb762e2814a3132898be",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -3849,7 +3849,7 @@
         ],
         "test_origin": "数据库能力与限制验证",
         "scope_note": "",
-        "backend_scope": "原生、金仓；以方法前置条件为准"
+        "backend_scope": "仅金仓；以方法前置条件为准"
       },
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。"
@@ -3874,13 +3874,7 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
-          "method": "testConnectionCreation",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ConnectionTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -3904,13 +3898,7 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
-          "method": "testExecuteSelect",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ConnectionTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -3934,13 +3922,7 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
-          "method": "testExecuteInsert",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ConnectionTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -3964,13 +3946,7 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
-          "method": "testExecuteUpdate",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ConnectionTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -3994,13 +3970,7 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
-          "method": "testExecuteDelete",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ConnectionTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4024,13 +3994,7 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
-          "method": "testTransactionCommit",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ConnectionTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4054,13 +4018,7 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
-          "method": "testTransactionRollback",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ConnectionTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4084,13 +4042,7 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
-          "method": "testNestedTransactions",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ConnectionTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4114,13 +4066,7 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
-          "method": "testParameterBinding",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ConnectionTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4144,13 +4090,7 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
-          "method": "testGetLastInsertId",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ConnectionTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4174,13 +4114,7 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
-          "method": "testGetFields",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ConnectionTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4204,13 +4138,7 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
-          "method": "testGetTableInfo",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ConnectionTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4234,13 +4162,7 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
-          "method": "testClose",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ConnectionTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4264,13 +4186,7 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
-          "method": "testInvalidQuery",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ConnectionTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4294,13 +4210,7 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
-          "method": "testInvalidExecute",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ConnectionTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4324,13 +4234,7 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
-          "method": "testParameterBindingErrors",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ConnectionTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4354,13 +4258,7 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
-          "method": "testConnectionReuse",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ConnectionTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4384,13 +4282,7 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
-          "method": "testPreparedStatementReuse",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ConnectionTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4414,13 +4306,7 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
-          "method": "testGetTables",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ConnectionTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4444,13 +4330,7 @@
       "section": "数据库管理与查询",
       "sha256": "66388263cf968ea44591203e258b4351ef59dd156bd6be4bb7bfbbbdb11929f0",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/ConnectionTest.php",
-          "method": "testQueryStartTime",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ConnectionTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ConnectionTest"
     },
@@ -4472,15 +4352,9 @@
       "execution": "integration",
       "title": "数据库连接器配置及字段、表名查询：testMysqlConnector",
       "section": "数据库管理与查询",
-      "sha256": "6b22c3c517db287404b465914f6cfafe9208703121f770bdcf54450e38cb9963",
+      "sha256": "8e951416cb2f00dfd3102227a1426a8414428543818725bf51fb0a3e112e608d",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/DatabaseConnectorsTest.php",
-          "method": "testMysqlConnector",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DatabaseConnectorsTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DatabaseConnectorsTest",
       "previous_method": "testMysqlConnector"
@@ -4503,15 +4377,9 @@
       "execution": "integration",
       "title": "数据库连接器配置及字段、表名查询：testMysqlDsnGeneration",
       "section": "数据库管理与查询",
-      "sha256": "6b22c3c517db287404b465914f6cfafe9208703121f770bdcf54450e38cb9963",
+      "sha256": "8e951416cb2f00dfd3102227a1426a8414428543818725bf51fb0a3e112e608d",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/DatabaseConnectorsTest.php",
-          "method": "testMysqlDsnGeneration",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DatabaseConnectorsTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DatabaseConnectorsTest",
       "previous_method": "testMysqlDsnGeneration"
@@ -4534,15 +4402,9 @@
       "execution": "integration",
       "title": "数据库连接器配置及字段、表名查询：testMysqlFieldsRetrieval",
       "section": "数据库管理与查询",
-      "sha256": "6b22c3c517db287404b465914f6cfafe9208703121f770bdcf54450e38cb9963",
+      "sha256": "8e951416cb2f00dfd3102227a1426a8414428543818725bf51fb0a3e112e608d",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/DatabaseConnectorsTest.php",
-          "method": "testMysqlFieldsRetrieval",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DatabaseConnectorsTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DatabaseConnectorsTest",
       "previous_method": "testMysqlFieldsRetrieval"
@@ -4565,15 +4427,9 @@
       "execution": "integration",
       "title": "数据库连接器配置及字段、表名查询：testMysqlTablesRetrieval",
       "section": "数据库管理与查询",
-      "sha256": "6b22c3c517db287404b465914f6cfafe9208703121f770bdcf54450e38cb9963",
+      "sha256": "8e951416cb2f00dfd3102227a1426a8414428543818725bf51fb0a3e112e608d",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/DatabaseConnectorsTest.php",
-          "method": "testMysqlTablesRetrieval",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DatabaseConnectorsTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DatabaseConnectorsTest",
       "previous_method": "testMysqlTablesRetrieval"
@@ -4596,15 +4452,9 @@
       "execution": "integration",
       "title": "数据库连接器配置及字段、表名查询：testMysqlTransactionSupport",
       "section": "数据库管理与查询",
-      "sha256": "6b22c3c517db287404b465914f6cfafe9208703121f770bdcf54450e38cb9963",
+      "sha256": "8e951416cb2f00dfd3102227a1426a8414428543818725bf51fb0a3e112e608d",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/DatabaseConnectorsTest.php",
-          "method": "testMysqlTransactionSupport",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DatabaseConnectorsTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DatabaseConnectorsTest",
       "previous_method": "testMysqlTransactionSupport"
@@ -4627,15 +4477,9 @@
       "execution": "integration",
       "title": "数据库连接器配置及字段、表名查询：testConnectorConfigValidation",
       "section": "数据库管理与查询",
-      "sha256": "6b22c3c517db287404b465914f6cfafe9208703121f770bdcf54450e38cb9963",
+      "sha256": "8e951416cb2f00dfd3102227a1426a8414428543818725bf51fb0a3e112e608d",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/DatabaseConnectorsTest.php",
-          "method": "testConnectorConfigValidation",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DatabaseConnectorsTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DatabaseConnectorsTest"
     },
@@ -4657,15 +4501,9 @@
       "execution": "integration",
       "title": "数据库连接器配置及字段、表名查询：testConnectorErrorHandling",
       "section": "数据库管理与查询",
-      "sha256": "6b22c3c517db287404b465914f6cfafe9208703121f770bdcf54450e38cb9963",
+      "sha256": "8e951416cb2f00dfd3102227a1426a8414428543818725bf51fb0a3e112e608d",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/DatabaseConnectorsTest.php",
-          "method": "testConnectorErrorHandling",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DatabaseConnectorsTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DatabaseConnectorsTest"
     },
@@ -4687,15 +4525,9 @@
       "execution": "integration",
       "title": "数据库连接器配置及字段、表名查询：testConnectorConnectionPooling",
       "section": "数据库管理与查询",
-      "sha256": "6b22c3c517db287404b465914f6cfafe9208703121f770bdcf54450e38cb9963",
+      "sha256": "8e951416cb2f00dfd3102227a1426a8414428543818725bf51fb0a3e112e608d",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/DatabaseConnectorsTest.php",
-          "method": "testConnectorConnectionPooling",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DatabaseConnectorsTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DatabaseConnectorsTest"
     },
@@ -4717,15 +4549,9 @@
       "execution": "integration",
       "title": "数据库连接器配置及字段、表名查询：testConnectorCharsetHandling",
       "section": "数据库管理与查询",
-      "sha256": "6b22c3c517db287404b465914f6cfafe9208703121f770bdcf54450e38cb9963",
+      "sha256": "8e951416cb2f00dfd3102227a1426a8414428543818725bf51fb0a3e112e608d",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/DatabaseConnectorsTest.php",
-          "method": "testConnectorCharsetHandling",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DatabaseConnectorsTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DatabaseConnectorsTest"
     },
@@ -4747,15 +4573,9 @@
       "execution": "integration",
       "title": "数据库连接器配置及字段、表名查询：testConnectorParameterBinding",
       "section": "数据库管理与查询",
-      "sha256": "6b22c3c517db287404b465914f6cfafe9208703121f770bdcf54450e38cb9963",
+      "sha256": "8e951416cb2f00dfd3102227a1426a8414428543818725bf51fb0a3e112e608d",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/DatabaseConnectorsTest.php",
-          "method": "testConnectorParameterBinding",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DatabaseConnectorsTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DatabaseConnectorsTest"
     },
@@ -4777,15 +4597,9 @@
       "execution": "integration",
       "title": "数据库管理器与连接配置：testConstructor",
       "section": "数据库管理与查询",
-      "sha256": "14c761c5199e3290366d46c4165ab0ab3474f85f1edb9ebbf4873eceaa769055",
+      "sha256": "9b97e007f33fc2e0ac4289282b41db510291a62a9a9084ee204acbd261437d3e",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/DbManagerTest.php",
-          "method": "testConstructor",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbManagerTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbManagerTest"
     },
@@ -4807,15 +4621,9 @@
       "execution": "integration",
       "title": "数据库管理器与连接配置：testSetAndGetConfig",
       "section": "数据库管理与查询",
-      "sha256": "14c761c5199e3290366d46c4165ab0ab3474f85f1edb9ebbf4873eceaa769055",
+      "sha256": "9b97e007f33fc2e0ac4289282b41db510291a62a9a9084ee204acbd261437d3e",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/DbManagerTest.php",
-          "method": "testSetAndGetConfig",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbManagerTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbManagerTest"
     },
@@ -4837,15 +4645,9 @@
       "execution": "integration",
       "title": "数据库管理器与连接配置：testConnectWithDefaultConnection",
       "section": "数据库管理与查询",
-      "sha256": "14c761c5199e3290366d46c4165ab0ab3474f85f1edb9ebbf4873eceaa769055",
+      "sha256": "9b97e007f33fc2e0ac4289282b41db510291a62a9a9084ee204acbd261437d3e",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/DbManagerTest.php",
-          "method": "testConnectWithDefaultConnection",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbManagerTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbManagerTest"
     },
@@ -4867,15 +4669,9 @@
       "execution": "integration",
       "title": "数据库管理器与连接配置：testConnectWithArrayConfig",
       "section": "数据库管理与查询",
-      "sha256": "14c761c5199e3290366d46c4165ab0ab3474f85f1edb9ebbf4873eceaa769055",
+      "sha256": "9b97e007f33fc2e0ac4289282b41db510291a62a9a9084ee204acbd261437d3e",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/DbManagerTest.php",
-          "method": "testConnectWithArrayConfig",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbManagerTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbManagerTest"
     },
@@ -4897,15 +4693,9 @@
       "execution": "integration",
       "title": "数据库管理器与连接配置：testConnectWithSpecificConnection",
       "section": "数据库管理与查询",
-      "sha256": "14c761c5199e3290366d46c4165ab0ab3474f85f1edb9ebbf4873eceaa769055",
+      "sha256": "9b97e007f33fc2e0ac4289282b41db510291a62a9a9084ee204acbd261437d3e",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/DbManagerTest.php",
-          "method": "testConnectWithSpecificConnection",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbManagerTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbManagerTest"
     },
@@ -4927,15 +4717,9 @@
       "execution": "integration",
       "title": "数据库管理器与连接配置：testConnectionCaching",
       "section": "数据库管理与查询",
-      "sha256": "14c761c5199e3290366d46c4165ab0ab3474f85f1edb9ebbf4873eceaa769055",
+      "sha256": "9b97e007f33fc2e0ac4289282b41db510291a62a9a9084ee204acbd261437d3e",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/DbManagerTest.php",
-          "method": "testConnectionCaching",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbManagerTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbManagerTest"
     },
@@ -4957,15 +4741,9 @@
       "execution": "integration",
       "title": "数据库管理器与连接配置：testRawExpression",
       "section": "数据库管理与查询",
-      "sha256": "14c761c5199e3290366d46c4165ab0ab3474f85f1edb9ebbf4873eceaa769055",
+      "sha256": "9b97e007f33fc2e0ac4289282b41db510291a62a9a9084ee204acbd261437d3e",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/DbManagerTest.php",
-          "method": "testRawExpression",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbManagerTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbManagerTest"
     },
@@ -4987,15 +4765,9 @@
       "execution": "integration",
       "title": "数据库管理器与连接配置：testMagicCallMethods",
       "section": "数据库管理与查询",
-      "sha256": "14c761c5199e3290366d46c4165ab0ab3474f85f1edb9ebbf4873eceaa769055",
+      "sha256": "9b97e007f33fc2e0ac4289282b41db510291a62a9a9084ee204acbd261437d3e",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/DbManagerTest.php",
-          "method": "testMagicCallMethods",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbManagerTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbManagerTest"
     },
@@ -5017,15 +4789,9 @@
       "execution": "integration",
       "title": "数据库管理器与连接配置：testTransactionMethods",
       "section": "数据库管理与查询",
-      "sha256": "14c761c5199e3290366d46c4165ab0ab3474f85f1edb9ebbf4873eceaa769055",
+      "sha256": "9b97e007f33fc2e0ac4289282b41db510291a62a9a9084ee204acbd261437d3e",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/DbManagerTest.php",
-          "method": "testTransactionMethods",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbManagerTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbManagerTest"
     },
@@ -5047,15 +4813,9 @@
       "execution": "integration",
       "title": "数据库管理器与连接配置：testConnectionTypeResolution",
       "section": "数据库管理与查询",
-      "sha256": "14c761c5199e3290366d46c4165ab0ab3474f85f1edb9ebbf4873eceaa769055",
+      "sha256": "9b97e007f33fc2e0ac4289282b41db510291a62a9a9084ee204acbd261437d3e",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/DbManagerTest.php",
-          "method": "testConnectionTypeResolution",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbManagerTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbManagerTest"
     },
@@ -5077,15 +4837,9 @@
       "execution": "integration",
       "title": "数据库管理器与连接配置：testArrayConfigHashing",
       "section": "数据库管理与查询",
-      "sha256": "14c761c5199e3290366d46c4165ab0ab3474f85f1edb9ebbf4873eceaa769055",
+      "sha256": "9b97e007f33fc2e0ac4289282b41db510291a62a9a9084ee204acbd261437d3e",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/connection-session/DbManagerTest.php",
-          "method": "testArrayConfigHashing",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbManagerTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbManagerTest"
     },
@@ -5109,13 +4863,7 @@
       "section": "数据库管理与查询",
       "sha256": "ea19a53919b3c4cea35f83bc7f1886a15a6bd9301f116914a58805593898242d",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/DbTest.php",
-          "method": "testColumn",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbTest"
     },
@@ -5139,13 +4887,7 @@
       "section": "数据库管理与查询",
       "sha256": "ea19a53919b3c4cea35f83bc7f1886a15a6bd9301f116914a58805593898242d",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/DbTest.php",
-          "method": "testWhereIn",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbTest"
     },
@@ -5169,13 +4911,7 @@
       "section": "数据库管理与查询",
       "sha256": "ea19a53919b3c4cea35f83bc7f1886a15a6bd9301f116914a58805593898242d",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/DbTest.php",
-          "method": "testException",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbTest"
     },
@@ -5199,13 +4935,7 @@
       "section": "数据库管理与查询",
       "sha256": "ea19a53919b3c4cea35f83bc7f1886a15a6bd9301f116914a58805593898242d",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/DbTest.php",
-          "method": "testPaginate",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbTest"
     },
@@ -5229,13 +4959,7 @@
       "section": "数据库管理与查询",
       "sha256": "ea19a53919b3c4cea35f83bc7f1886a15a6bd9301f116914a58805593898242d",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/DbTest.php",
-          "method": "testAggregate",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbTest"
     },
@@ -5257,15 +4981,9 @@
       "execution": "integration",
       "title": "事务、嵌套与连接恢复：testTransaction",
       "section": "数据库管理与查询",
-      "sha256": "4214e3641671d7190a047ab523b3c61af2cfcd869e5d76cfe5d83eed2ca7ac3d",
+      "sha256": "0612238e12f38d23a47318ede20b8c5d8f1935d13459e993bbc7b42fae81bf63",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/transaction-data-types/DbTransactionTest.php",
-          "method": "testTransaction",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/DbTransactionTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\DbTransactionTest"
     },
@@ -5287,15 +5005,9 @@
       "execution": "integration",
       "title": "模型读取器和修改器：testBasicAccessor",
       "section": "模型基础功能",
-      "sha256": "2ce5377496e9d6b71fef26d5c91b6cb0593c130a45e64fd5a4faee7e63337764",
+      "sha256": "ab522bc6f54832a536afbbfbfbf51456ca75c509c183ccdeb1c3d013afdf85e3",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/transaction-data-types/ModelAccessorTest.php",
-          "method": "testBasicAccessor",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelAccessorTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelAccessorTest"
     },
@@ -5317,15 +5029,9 @@
       "execution": "integration",
       "title": "模型读取器和修改器：testBasicMutator",
       "section": "模型基础功能",
-      "sha256": "2ce5377496e9d6b71fef26d5c91b6cb0593c130a45e64fd5a4faee7e63337764",
+      "sha256": "ab522bc6f54832a536afbbfbfbf51456ca75c509c183ccdeb1c3d013afdf85e3",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/transaction-data-types/ModelAccessorTest.php",
-          "method": "testBasicMutator",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelAccessorTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelAccessorTest"
     },
@@ -5347,15 +5053,9 @@
       "execution": "integration",
       "title": "模型读取器和修改器：testCombinedAccessorMutator",
       "section": "模型基础功能",
-      "sha256": "2ce5377496e9d6b71fef26d5c91b6cb0593c130a45e64fd5a4faee7e63337764",
+      "sha256": "ab522bc6f54832a536afbbfbfbf51456ca75c509c183ccdeb1c3d013afdf85e3",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/transaction-data-types/ModelAccessorTest.php",
-          "method": "testCombinedAccessorMutator",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelAccessorTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelAccessorTest"
     },
@@ -5379,13 +5079,7 @@
       "section": "模型基础功能",
       "sha256": "fbb06d6778a8dd02dc72beae23aca35871253ef64e8cf9656a647a1045214d3e",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/transaction-data-types/ModelAutoFieldTest.php",
-          "method": "testAutoField",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelAutoFieldTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelAutoFieldTest"
     },
@@ -5407,15 +5101,9 @@
       "execution": "integration",
       "title": "模型事件：testInsertEvents",
       "section": "模型基础功能",
-      "sha256": "8e739fb5167d90868eff809a0425574dc789afb0eeeec975e927ca133ab77fa4",
+      "sha256": "149cefd2d78c828f4f5c59c8245ebd382186c9c6bee35f08679ef9ff3ae8daac",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelEventTest.php",
-          "method": "testInsertEvents",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelEventTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelEventTest"
     },
@@ -5437,15 +5125,9 @@
       "execution": "integration",
       "title": "模型事件：testUpdateEvents",
       "section": "模型基础功能",
-      "sha256": "8e739fb5167d90868eff809a0425574dc789afb0eeeec975e927ca133ab77fa4",
+      "sha256": "149cefd2d78c828f4f5c59c8245ebd382186c9c6bee35f08679ef9ff3ae8daac",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelEventTest.php",
-          "method": "testUpdateEvents",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelEventTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelEventTest"
     },
@@ -5467,15 +5149,9 @@
       "execution": "integration",
       "title": "模型事件：testDeleteEvents",
       "section": "模型基础功能",
-      "sha256": "8e739fb5167d90868eff809a0425574dc789afb0eeeec975e927ca133ab77fa4",
+      "sha256": "149cefd2d78c828f4f5c59c8245ebd382186c9c6bee35f08679ef9ff3ae8daac",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelEventTest.php",
-          "method": "testDeleteEvents",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelEventTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelEventTest"
     },
@@ -5497,15 +5173,9 @@
       "execution": "integration",
       "title": "模型事件：testWriteEvents",
       "section": "模型基础功能",
-      "sha256": "8e739fb5167d90868eff809a0425574dc789afb0eeeec975e927ca133ab77fa4",
+      "sha256": "149cefd2d78c828f4f5c59c8245ebd382186c9c6bee35f08679ef9ff3ae8daac",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelEventTest.php",
-          "method": "testWriteEvents",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelEventTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelEventTest"
     },
@@ -5527,15 +5197,9 @@
       "execution": "integration",
       "title": "模型字段映射：testBasicFieldMapping",
       "section": "模型基础功能",
-      "sha256": "d6cf674bdf2e61c528429364aab13427a0c2fd65a5cb2cd249f0888132e0632b",
+      "sha256": "11df73bafc3872342c26614e99c11fa8dcef59339df2ff28c366e21881941e0e",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/transaction-data-types/ModelFieldMappingTest.php",
-          "method": "testBasicFieldMapping",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelFieldMappingTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelFieldMappingTest"
     },
@@ -5557,15 +5221,9 @@
       "execution": "integration",
       "title": "模型字段类型及存储转换：testBasicTypeConversion",
       "section": "模型基础功能",
-      "sha256": "0ca7836fd47e3ca9868194f5b887fac31f51514044688d0a06565e6eb28c773a",
+      "sha256": "d91b1153c32c5b34c5654c57591c43208e6a6041001158a0411b29d0bffc2599",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/transaction-data-types/ModelFieldTypeTest.php",
-          "method": "testBasicTypeConversion",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelFieldTypeTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelFieldTypeTest"
     },
@@ -5587,15 +5245,9 @@
       "execution": "integration",
       "title": "模型字段类型及存储转换：testModelOutput",
       "section": "模型基础功能",
-      "sha256": "0ca7836fd47e3ca9868194f5b887fac31f51514044688d0a06565e6eb28c773a",
+      "sha256": "d91b1153c32c5b34c5654c57591c43208e6a6041001158a0411b29d0bffc2599",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/transaction-data-types/ModelFieldTypeTest.php",
-          "method": "testModelOutput",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelFieldTypeTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelFieldTypeTest"
     },
@@ -5617,15 +5269,9 @@
       "execution": "integration",
       "title": "多对多关联：testManyToManyRelation",
       "section": "模型关联",
-      "sha256": "f0f679b50dc8eb0c3bb28f5dfb34d4ed7e68a663f9d17d972cc87dfbb981357c",
+      "sha256": "08ab382a0cfe3ba279c38e7e66430e7b69fb48d9c5840e3a0f925822b8fd1146",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelManyToManyTest.php",
-          "method": "testManyToManyRelation",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelManyToManyTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelManyToManyTest"
     },
@@ -5647,15 +5293,9 @@
       "execution": "integration",
       "title": "多对多关联：testWherePivot",
       "section": "模型关联",
-      "sha256": "f0f679b50dc8eb0c3bb28f5dfb34d4ed7e68a663f9d17d972cc87dfbb981357c",
+      "sha256": "08ab382a0cfe3ba279c38e7e66430e7b69fb48d9c5840e3a0f925822b8fd1146",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelManyToManyTest.php",
-          "method": "testWherePivot",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelManyToManyTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelManyToManyTest"
     },
@@ -5677,15 +5317,9 @@
       "execution": "integration",
       "title": "多对多关联：testManyToManySync",
       "section": "模型关联",
-      "sha256": "f0f679b50dc8eb0c3bb28f5dfb34d4ed7e68a663f9d17d972cc87dfbb981357c",
+      "sha256": "08ab382a0cfe3ba279c38e7e66430e7b69fb48d9c5840e3a0f925822b8fd1146",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelManyToManyTest.php",
-          "method": "testManyToManySync",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelManyToManyTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelManyToManyTest"
     },
@@ -5709,13 +5343,7 @@
       "section": "模型关联",
       "sha256": "a3f547e6237eb141169e88f25bae6c75267b234500a98335a186e09b6b8f3397",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelOneToManyTest.php",
-          "method": "testHasManyRelation",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelOneToManyTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelOneToManyTest"
     },
@@ -5737,15 +5365,9 @@
       "execution": "integration",
       "title": "一对一关联：testBindAttr",
       "section": "模型关联",
-      "sha256": "1aa8dbbfce8bba044538e2f3024c656722715672ef3b0b537d893e934578381b",
+      "sha256": "590d50ff18cd656ac34fa5dfd0c032ac3c06b17136e5660969fb17b41fb10bbe",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelOneToOneTest.php",
-          "method": "testBindAttr",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelOneToOneTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelOneToOneTest"
     },
@@ -5767,15 +5389,9 @@
       "execution": "integration",
       "title": "一对一关联：testBasicRelation",
       "section": "模型关联",
-      "sha256": "1aa8dbbfce8bba044538e2f3024c656722715672ef3b0b537d893e934578381b",
+      "sha256": "590d50ff18cd656ac34fa5dfd0c032ac3c06b17136e5660969fb17b41fb10bbe",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelOneToOneTest.php",
-          "method": "testBasicRelation",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelOneToOneTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelOneToOneTest"
     },
@@ -5797,15 +5413,9 @@
       "execution": "integration",
       "title": "一对一关联：testEagerLoading",
       "section": "模型关联",
-      "sha256": "1aa8dbbfce8bba044538e2f3024c656722715672ef3b0b537d893e934578381b",
+      "sha256": "590d50ff18cd656ac34fa5dfd0c032ac3c06b17136e5660969fb17b41fb10bbe",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelOneToOneTest.php",
-          "method": "testEagerLoading",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelOneToOneTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelOneToOneTest"
     },
@@ -5827,15 +5437,9 @@
       "execution": "integration",
       "title": "一对一关联：testRelationSave",
       "section": "模型关联",
-      "sha256": "1aa8dbbfce8bba044538e2f3024c656722715672ef3b0b537d893e934578381b",
+      "sha256": "590d50ff18cd656ac34fa5dfd0c032ac3c06b17136e5660969fb17b41fb10bbe",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelOneToOneTest.php",
-          "method": "testRelationSave",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelOneToOneTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelOneToOneTest"
     },
@@ -5857,15 +5461,9 @@
       "execution": "integration",
       "title": "一对一关联：testRelationDelete",
       "section": "模型关联",
-      "sha256": "1aa8dbbfce8bba044538e2f3024c656722715672ef3b0b537d893e934578381b",
+      "sha256": "590d50ff18cd656ac34fa5dfd0c032ac3c06b17136e5660969fb17b41fb10bbe",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelOneToOneTest.php",
-          "method": "testRelationDelete",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelOneToOneTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelOneToOneTest"
     },
@@ -5887,15 +5485,9 @@
       "execution": "integration",
       "title": "模型自关联：testHasChildren",
       "section": "模型关联",
-      "sha256": "d6bf9268a9627906e94028b2c4e4be395e3067ee0824fa3650b6df4bf8aee9f8",
+      "sha256": "db70b2298eb40d045604e7803b1725a2956c0023c885d833941a2d6a618aca4d",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelSelfRelationTest.php",
-          "method": "testHasChildren",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelSelfRelationTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelSelfRelationTest"
     },
@@ -5917,15 +5509,9 @@
       "execution": "integration",
       "title": "模型自关联：testBelongsToParent",
       "section": "模型关联",
-      "sha256": "d6bf9268a9627906e94028b2c4e4be395e3067ee0824fa3650b6df4bf8aee9f8",
+      "sha256": "db70b2298eb40d045604e7803b1725a2956c0023c885d833941a2d6a618aca4d",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelSelfRelationTest.php",
-          "method": "testBelongsToParent",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelSelfRelationTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelSelfRelationTest"
     },
@@ -5947,15 +5533,9 @@
       "execution": "integration",
       "title": "模型自关联：testDeleteWithChildren",
       "section": "模型关联",
-      "sha256": "d6bf9268a9627906e94028b2c4e4be395e3067ee0824fa3650b6df4bf8aee9f8",
+      "sha256": "db70b2298eb40d045604e7803b1725a2956c0023c885d833941a2d6a618aca4d",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelSelfRelationTest.php",
-          "method": "testDeleteWithChildren",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelSelfRelationTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelSelfRelationTest"
     },
@@ -5977,15 +5557,9 @@
       "execution": "integration",
       "title": "模型自关联：testWithRelation",
       "section": "模型关联",
-      "sha256": "d6bf9268a9627906e94028b2c4e4be395e3067ee0824fa3650b6df4bf8aee9f8",
+      "sha256": "db70b2298eb40d045604e7803b1725a2956c0023c885d833941a2d6a618aca4d",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelSelfRelationTest.php",
-          "method": "testWithRelation",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelSelfRelationTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelSelfRelationTest"
     },
@@ -6007,15 +5581,9 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testCreate",
       "section": "模型基础功能",
-      "sha256": "e70a821f8e0ec8948be77c2ac86d3783ede977ff461c607506ca1f7ad4a48b1f",
+      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
-          "method": "testCreate",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -6037,15 +5605,9 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testUpdate",
       "section": "模型基础功能",
-      "sha256": "e70a821f8e0ec8948be77c2ac86d3783ede977ff461c607506ca1f7ad4a48b1f",
+      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
-          "method": "testUpdate",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -6067,15 +5629,9 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testDelete",
       "section": "模型基础功能",
-      "sha256": "e70a821f8e0ec8948be77c2ac86d3783ede977ff461c607506ca1f7ad4a48b1f",
+      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
-          "method": "testDelete",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -6097,15 +5653,9 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testSave",
       "section": "模型基础功能",
-      "sha256": "e70a821f8e0ec8948be77c2ac86d3783ede977ff461c607506ca1f7ad4a48b1f",
+      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
-          "method": "testSave",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -6127,15 +5677,9 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testLocalScope",
       "section": "模型基础功能",
-      "sha256": "e70a821f8e0ec8948be77c2ac86d3783ede977ff461c607506ca1f7ad4a48b1f",
+      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
-          "method": "testLocalScope",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -6157,15 +5701,9 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testIncrement",
       "section": "模型基础功能",
-      "sha256": "e70a821f8e0ec8948be77c2ac86d3783ede977ff461c607506ca1f7ad4a48b1f",
+      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
-          "method": "testIncrement",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -6187,15 +5725,9 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testDecrement",
       "section": "模型基础功能",
-      "sha256": "e70a821f8e0ec8948be77c2ac86d3783ede977ff461c607506ca1f7ad4a48b1f",
+      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
-          "method": "testDecrement",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -6217,15 +5749,9 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testClone",
       "section": "模型基础功能",
-      "sha256": "e70a821f8e0ec8948be77c2ac86d3783ede977ff461c607506ca1f7ad4a48b1f",
+      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
-          "method": "testClone",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -6247,15 +5773,9 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testPaginate",
       "section": "模型基础功能",
-      "sha256": "e70a821f8e0ec8948be77c2ac86d3783ede977ff461c607506ca1f7ad4a48b1f",
+      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
-          "method": "testPaginate",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -6277,15 +5797,9 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testAggregate",
       "section": "模型基础功能",
-      "sha256": "e70a821f8e0ec8948be77c2ac86d3783ede977ff461c607506ca1f7ad4a48b1f",
+      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
-          "method": "testAggregate",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -6307,15 +5821,9 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testReadonlyField",
       "section": "模型基础功能",
-      "sha256": "e70a821f8e0ec8948be77c2ac86d3783ede977ff461c607506ca1f7ad4a48b1f",
+      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
-          "method": "testReadonlyField",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -6337,15 +5845,9 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testSaveAll",
       "section": "模型基础功能",
-      "sha256": "e70a821f8e0ec8948be77c2ac86d3783ede977ff461c607506ca1f7ad4a48b1f",
+      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
-          "method": "testSaveAll",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -6367,15 +5869,9 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testValue",
       "section": "模型基础功能",
-      "sha256": "e70a821f8e0ec8948be77c2ac86d3783ede977ff461c607506ca1f7ad4a48b1f",
+      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
-          "method": "testValue",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -6397,15 +5893,9 @@
       "execution": "integration",
       "title": "模型新增、读取、修改和删除：testColumn",
       "section": "模型基础功能",
-      "sha256": "e70a821f8e0ec8948be77c2ac86d3783ede977ff461c607506ca1f7ad4a48b1f",
+      "sha256": "3de13636b716878a2083a7b6232986031ca5e79f13f3800aaa0cfb470ce9d409",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/ModelTest.php",
-          "method": "testColumn",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/ModelTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\ModelTest"
     },
@@ -6429,13 +5919,7 @@
       "section": "数据库管理与查询",
       "sha256": "b4121d9905a11378b51e8631fcb2f7e047021d7cf558278cd8fd780877c457ed",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/PaginatorTest.php",
-          "method": "testBasicPagination",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/PaginatorTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\PaginatorTest"
     },
@@ -6459,13 +5943,7 @@
       "section": "数据库管理与查询",
       "sha256": "b4121d9905a11378b51e8631fcb2f7e047021d7cf558278cd8fd780877c457ed",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/PaginatorTest.php",
-          "method": "testPaginationWithSpecificPage",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/PaginatorTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\PaginatorTest"
     },
@@ -6489,13 +5967,7 @@
       "section": "数据库管理与查询",
       "sha256": "b4121d9905a11378b51e8631fcb2f7e047021d7cf558278cd8fd780877c457ed",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/PaginatorTest.php",
-          "method": "testPaginationWithComplexQuery",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/PaginatorTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\PaginatorTest"
     },
@@ -6519,13 +5991,7 @@
       "section": "数据库管理与查询",
       "sha256": "b4121d9905a11378b51e8631fcb2f7e047021d7cf558278cd8fd780877c457ed",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/PaginatorTest.php",
-          "method": "testPaginationEdgeCases",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/PaginatorTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\PaginatorTest"
     },
@@ -6549,13 +6015,7 @@
       "section": "数据库管理与查询",
       "sha256": "b4121d9905a11378b51e8631fcb2f7e047021d7cf558278cd8fd780877c457ed",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/PaginatorTest.php",
-          "method": "testPaginationCaching",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/PaginatorTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\PaginatorTest"
     },
@@ -6579,13 +6039,7 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
-          "method": "testSimpleJoin",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/QueryBuilderAdvancedTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6609,13 +6063,7 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
-          "method": "testLeftJoin",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/QueryBuilderAdvancedTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6639,13 +6087,7 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
-          "method": "testRightJoin",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/QueryBuilderAdvancedTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6669,13 +6111,7 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
-          "method": "testMultipleJoins",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/QueryBuilderAdvancedTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6699,13 +6135,7 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
-          "method": "testSubQuery",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/QueryBuilderAdvancedTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6729,13 +6159,7 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
-          "method": "testComplexWhere",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/QueryBuilderAdvancedTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6759,13 +6183,7 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
-          "method": "testAggregateQueries",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/QueryBuilderAdvancedTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6789,13 +6207,7 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
-          "method": "testWindowFunctions",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/QueryBuilderAdvancedTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6819,13 +6231,7 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
-          "method": "testUnionQueries",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/QueryBuilderAdvancedTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6849,13 +6255,7 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
-          "method": "testRawExpressions",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/QueryBuilderAdvancedTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6879,13 +6279,7 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
-          "method": "testComplexJoinWithConditions",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/QueryBuilderAdvancedTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6909,13 +6303,7 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
-          "method": "testLimitWithOffset",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/QueryBuilderAdvancedTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6939,13 +6327,7 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
-          "method": "testDistinctQuery",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/QueryBuilderAdvancedTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6969,13 +6351,7 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
-          "method": "testFieldAlias",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/QueryBuilderAdvancedTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -6999,13 +6375,7 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
-          "method": "testBuildSqlMethod",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/QueryBuilderAdvancedTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -7029,13 +6399,7 @@
       "section": "数据库管理与查询",
       "sha256": "f0756e04bb1c4b67975a46240a8aef9a62112b35907d3b02aa3b176386a85550",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/sql-generation-execution/QueryBuilderAdvancedTest.php",
-          "method": "testTransactionWithQueryBuilder",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/QueryBuilderAdvancedTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\QueryBuilderAdvancedTest"
     },
@@ -7059,13 +6423,7 @@
       "section": "模型基础功能",
       "sha256": "c2532915a7221fccd3b1970a7579398985bad36de96dca3d587a2ca5f55733b4",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/transaction-data-types/TimeFieldTest.php",
-          "method": "testAutoTimestamp",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/TimeFieldTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\TimeFieldTest"
     },
@@ -7089,13 +6447,7 @@
       "section": "模型基础功能",
       "sha256": "c2532915a7221fccd3b1970a7579398985bad36de96dca3d587a2ca5f55733b4",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/transaction-data-types/TimeFieldTest.php",
-          "method": "testDisableAutoTimestamp",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/TimeFieldTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\TimeFieldTest"
     },
@@ -7119,13 +6471,7 @@
       "section": "模型基础功能",
       "sha256": "c2532915a7221fccd3b1970a7579398985bad36de96dca3d587a2ca5f55733b4",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/transaction-data-types/TimeFieldTest.php",
-          "method": "testCustomTimeFieldNames",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/TimeFieldTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\TimeFieldTest"
     },
@@ -7149,13 +6495,7 @@
       "section": "模型基础功能",
       "sha256": "c2532915a7221fccd3b1970a7579398985bad36de96dca3d587a2ca5f55733b4",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/transaction-data-types/TimeFieldTest.php",
-          "method": "testDifferentTimeFormats",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/TimeFieldTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\TimeFieldTest"
     },
@@ -7179,13 +6519,7 @@
       "section": "模型基础功能",
       "sha256": "c2532915a7221fccd3b1970a7579398985bad36de96dca3d587a2ca5f55733b4",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/transaction-data-types/TimeFieldTest.php",
-          "method": "testTimeFieldQuery",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/TimeFieldTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\TimeFieldTest"
     },
@@ -7209,13 +6543,7 @@
       "section": "模型基础功能",
       "sha256": "c2532915a7221fccd3b1970a7579398985bad36de96dca3d587a2ca5f55733b4",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/transaction-data-types/TimeFieldTest.php",
-          "method": "testIntegerTimestamp",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/TimeFieldTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\TimeFieldTest"
     },
@@ -7239,13 +6567,7 @@
       "section": "模型基础功能",
       "sha256": "c2532915a7221fccd3b1970a7579398985bad36de96dca3d587a2ca5f55733b4",
       "original_id": null,
-      "source_references": [
-        {
-          "file": "tests/thinkorm4/transaction-data-types/TimeFieldTest.php",
-          "method": "testDateTimeField",
-          "origin_file": "legacy-reference/official-first-key-20261104.AKNbFQV3/orm-upstream/tests/orm/TimeFieldTest.php"
-        }
-      ],
+      "source_references": [],
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\Core\\TimeFieldTest"
     },
@@ -7937,7 +7259,7 @@
         ],
         "test_origin": "原框架公开接口回归",
         "scope_note": "",
-        "backend_scope": "原生、金仓；以方法前置条件为准"
+        "backend_scope": "仅金仓；以方法前置条件为准"
       },
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\FrameworkRegression\\ParameterBindingBoundaryTest"
@@ -7979,7 +7301,7 @@
         ],
         "test_origin": "原框架公开接口回归",
         "scope_note": "",
-        "backend_scope": "原生、金仓；以方法前置条件为准"
+        "backend_scope": "仅金仓；以方法前置条件为准"
       },
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\FrameworkRegression\\ParameterBindingBoundaryTest"
@@ -8021,7 +7343,7 @@
         ],
         "test_origin": "原框架公开接口回归",
         "scope_note": "",
-        "backend_scope": "原生、金仓；以方法前置条件为准"
+        "backend_scope": "仅金仓；以方法前置条件为准"
       },
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\FrameworkRegression\\ParameterBindingBoundaryTest"
@@ -8063,7 +7385,7 @@
         ],
         "test_origin": "原框架公开接口回归",
         "scope_note": "",
-        "backend_scope": "原生、金仓；以方法前置条件为准"
+        "backend_scope": "仅金仓；以方法前置条件为准"
       },
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\FrameworkRegression\\ParameterBindingBoundaryTest"
@@ -8105,7 +7427,7 @@
         ],
         "test_origin": "原框架公开接口回归",
         "scope_note": "",
-        "backend_scope": "原生、金仓；以方法前置条件为准"
+        "backend_scope": "仅金仓；以方法前置条件为准"
       },
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\FrameworkRegression\\ParameterBindingBoundaryTest"
@@ -8128,7 +7450,7 @@
       "execution": "integration",
       "title": "MySQL # 注释中的占位符样式不参与绑定",
       "section": "SQL生成与执行",
-      "sha256": "79cbb923d7530cac08cb98e5b95bc12d8af7c05f04886701a262d501421ca8cd",
+      "sha256": "58c397f2658cd54f3d7a21aa75181067686ed744678dba06ff59abc7fd056222",
       "original_id": null,
       "source_references": [],
       "catalog": {
@@ -8145,7 +7467,7 @@
         ],
         "test_origin": "原框架公开接口回归",
         "scope_note": "",
-        "backend_scope": "原生、金仓；以方法前置条件为准"
+        "backend_scope": "仅金仓；以方法前置条件为准"
       },
       "package_role": "non-requirement",
       "scope_note": " 本项位于非需求包；仅验证存储程序或数据库/驱动兼容边界，不计为适配能力。",
@@ -8188,7 +7510,7 @@
         ],
         "test_origin": "原框架公开接口回归",
         "scope_note": "",
-        "backend_scope": "原生、金仓；以方法前置条件为准"
+        "backend_scope": "仅金仓；以方法前置条件为准"
       },
       "package_role": "framework-regression",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\FrameworkRegression\\ParameterBindingBoundaryTest"
@@ -8502,7 +7824,7 @@
       "execution": "integration",
       "title": "重建物理连接时拒绝服务端模式错配",
       "section": "连接与会话",
-      "sha256": "61e6e2c9e56ef8926d45d967674d95b9eca32934916057008dc7775b2316b0e8",
+      "sha256": "f907eb6b6fd6a5f66f2717874fd6cfb1f9bfa13fdaa977eea2a857c80a3952f7",
       "original_id": null,
       "source_references": [],
       "package_role": "adapter-points"

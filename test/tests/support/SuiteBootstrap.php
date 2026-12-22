@@ -7,10 +7,7 @@ class Bootstrap
     private static $logStream;
     public static function sourceVariant()
     {
-        $variant=getenv('KS_TEST_CODE_VARIANT');
-        if ($variant===false || $variant==='') return 'adapted';
-        if (!in_array($variant,array('original','adapted'),true)) throw new \InvalidArgumentException('Invalid test source variant');
-        return $variant;
+        return 'adapted';
     }
     public static function root() { return dirname(dirname(__DIR__)); }
     public static function localConfig()
@@ -25,6 +22,9 @@ class Bootstrap
         if (!is_array($config) || !isset($config['targets']) || !is_array($config['targets'])) throw new EnvironmentException('Invalid test database configuration: ' . $file);
         // Blank entries are unconfigured; a checkout must not try to connect using placeholders.
         foreach ($config['targets'] as $key => $target) {
+            if (!in_array($key, array('kingbase_mysql', 'kingbase_oracle', 'kingbase_sqlserver', 'kingbase_pg'), true)) {
+                throw new EnvironmentException('Unsupported Kingbase test target: ' . $key);
+            }
             if (!is_array($target)) throw new EnvironmentException('Invalid test target: ' . $key);
             if (empty($target['dsn'])) {
                 foreach (array('hostname', 'database', 'username') as $field) {
@@ -92,74 +92,37 @@ class Bootstrap
         if (count($result) !== 2) throw new EnvironmentException('Current driver/library pair is not fully mapped');
         return $result;
     }
-    public static function paths()
-    {
-        $paths = array(
-            'thinkphp_base' => dirname(self::root()) . '/ThinkPHP',
-            'deps' => self::root() . '/vendor',
-        );
-        $autoThinkphpBase = true;
-        $file = self::root() . '/config/source-paths.json';
-        if (is_file($file) || is_link($file)) {
-            if (!is_readable($file)) throw new EnvironmentException('Cannot read source paths: ' . $file);
-            $overrides = json_decode(file_get_contents($file), true);
-            if (!is_array($overrides)) throw new EnvironmentException('Invalid source paths: ' . $file);
-            foreach ($overrides as $key => $path) {
-                if (!isset($paths[$key]) || !is_string($path) || $path === '') {
-                    throw new EnvironmentException('Invalid source path: ' . $key);
-                }
-                if ($key === 'thinkphp_base') {
-                    if ($path === 'auto') continue;
-                    $autoThinkphpBase = false;
-                }
-                $paths[$key] = $path[0] === '/' ? $path : self::root() . '/' . $path;
-            }
-        }
-        if ($autoThinkphpBase) {
-            // 支持适配仓库位于原应用目录下，也支持直接在仓库根目录准备原框架。
-            foreach (array(dirname(self::root()), dirname(dirname(self::root()))) as $project) {
-                $source = $project . '/ThinkPHP';
-                if (is_file($source . '/Common/functions.php')
-                    && is_file($source . '/Library/Think/Model.class.php')) {
-                    $paths['thinkphp_base'] = $source;
-                    break;
-                }
-            }
-        }
-        return $paths;
-    }
     public static function loadFramework($framework)
     {
         if ($framework !== 'thinkphp3.2.5') throw new \InvalidArgumentException('Unknown framework: ' . $framework);
         if (self::$loaded) return;
-        $paths = self::paths();
         if (PHP_MAJOR_VERSION !== 5 || PHP_MINOR_VERSION !== 6) throw new EnvironmentException('ThinkPHP 3.2.5 requires the PHP5.6 test runtime');
+
+        $source = dirname(self::root()) . '/ThinkPHP';
+        $library = $source . '/Library/';
+        if (!is_file($source . '/Common/functions.php') || !is_file($library . 'Think/Model.class.php')
+            || !is_file($library . 'Think/Db/Driver/Kingbase.class.php')) {
+            throw new EnvironmentException('Expected ThinkPHP and Kingbase source in ' . $source);
+        }
         defined('EXT') or define('EXT', '.class.php');
-        defined('LIB_PATH') or define('LIB_PATH', $paths['thinkphp_base'] . '/Library/');
+        if (defined('LIB_PATH') && realpath(LIB_PATH) !== realpath($library)) {
+            throw new EnvironmentException('LIB_PATH must point to this repository: ' . $library);
+        }
+        defined('LIB_PATH') or define('LIB_PATH', $library);
         defined('APP_DEBUG') or define('APP_DEBUG', false);
         defined('MEMORY_LIMIT_ON') or define('MEMORY_LIMIT_ON', false);
-        $original=self::sourceVariant()==='original';
-        if (!$original) {
-            $autoload = self::root() . '/vendor/autoload.php';
-            if (!is_readable($autoload)) {
-                throw new EnvironmentException('Run composer install in test/ to generate the local adapter autoloader');
-            }
-            require_once $autoload;
+
+        $autoload = self::root() . '/vendor/autoload.php';
+        if (!is_readable($autoload)) {
+            throw new EnvironmentException('Run composer install in test/ to generate the local adapter autoloader');
         }
-        spl_autoload_register(function ($class) use ($original) {
+        require_once $autoload;
+        spl_autoload_register(function ($class) use ($library) {
             if (strpos($class, 'Think\\') !== 0) return;
-            if (strpos($class, 'Think\\Db\\Driver\\Kingbase') === 0) {
-                if ($original) throw new \RuntimeException('Original-framework branch must not load Kingbase classes');
-                // 适配类由测试工程的 Composer 自动加载器从本仓库 ThinkPHP/Library/ 加载。
-                return;
-            }
-            $file = LIB_PATH . str_replace('\\', '/', $class) . '.class.php';
+            $file = $library . str_replace('\\', '/', $class) . '.class.php';
             if (is_file($file)) require_once $file;
         }, true, true);
-        if (!is_file($paths['thinkphp_base'] . '/Common/functions.php')) {
-            throw new EnvironmentException('ThinkPHP 3.2.5 source not found. Set thinkphp_base in config/source-paths.json to its ThinkPHP directory.');
-        }
-        require_once $paths['thinkphp_base'] . '/Common/functions.php';
+        require_once $source . '/Common/functions.php';
         \C('DB_FIELDS_CACHE', false); \C('DB_BIND_PARAM', true); \C('DB_DEBUG', false);
         self::$loaded = $framework;
     }

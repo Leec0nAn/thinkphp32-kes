@@ -1005,7 +1005,7 @@
         }
       ],
       "title": "通过原批量接口写入两行",
-      "scope_note": "保留原批量生成模板，不在测试中补FROM dual或替换VALUES，执行限制归原生对照定位。",
+      "scope_note": "保留框架批量生成模板，直接验证金仓 Oracle 兼容模式的执行行为。",
       "id": "thinkphp3.2.5.oracle.WriteTransactionTest::testBatchInsertExplicitKeys",
       "sha256": "061474acf59e3d48da6d45d0c6e3c7b937c6c42aadf8ea60556a039d84b9bf12",
       "klass": "KingbaseTestSuite\\ThinkPHP32\\CoreModes\\Oracle\\OracleBatchInsertAdapterTest",
@@ -1465,7 +1465,7 @@
           "note": "仅Oracle相关业务参考，不代表完整复刻来源方法。"
         }
       ],
-      "scope_note": "通过原as_fields展开，不引入ThinkORM bindAttr接口。",
+      "scope_note": "通过框架 as_fields 展开关联字段。",
       "id": "thinkphp3.2.5.oracle.OracleRelationSupplementTest::testBindRelatedName",
       "sha256": "2b3220ec263ec03c2875585005f6dc31655e9aac6087eae8b15357b5b195b3ea",
       "klass": "KingbaseTestSuite\\ThinkPHP32\\CoreModes\\Oracle\\OracleModelRelationTest",
@@ -1680,9 +1680,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testConnectionReuse",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -1708,9 +1708,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testCloseReconnect",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -1736,9 +1736,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testGetTables",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -1764,9 +1764,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testGetFields",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -1792,9 +1792,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testDefaultMetadata",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -1820,9 +1820,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "原生 Sqlsrv 保持原有返回约定；金仓 SQL Server 按建表约束核对元数据。",
+      "scope_note": "金仓 SQL Server 按建表约束核对元数据。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testPrimaryMetadata",
-      "sha256": "85d0816b8c45837028024f33216aeb85f3d5fdc446214c3af1894de27163bedf",
+      "sha256": "d020c6518705879145171de8efc3fcce54601ea3cef7d416d2b057891f66f383",
       "package_role": "adapter-points",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\CoreModes\\SqlServer\\SqlServerCoreAdapterTest"
     },
@@ -1849,9 +1849,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "原生 Sqlsrv 保持原有返回约定；金仓 SQL Server 按建表约束核对元数据。",
+      "scope_note": "金仓 SQL Server 按建表约束核对元数据。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testIdentityMetadata",
-      "sha256": "85d0816b8c45837028024f33216aeb85f3d5fdc446214c3af1894de27163bedf",
+      "sha256": "d020c6518705879145171de8efc3fcce54601ea3cef7d416d2b057891f66f383",
       "package_role": "adapter-points",
       "previous_class": "KingbaseTestSuite\\ThinkPHP32\\CoreModes\\SqlServer\\SqlServerCoreAdapterTest"
     },
@@ -1878,9 +1878,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testInvalidQuery",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -1906,9 +1906,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testSelectAll",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -1934,9 +1934,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testFindByPrimaryKey",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -1962,9 +1962,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testEqualCondition",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -1990,9 +1990,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testGreaterCondition",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2018,9 +2018,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testInCondition",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2046,9 +2046,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testNotInCondition",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2074,9 +2074,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testBetweenCondition",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2102,9 +2102,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testLikeCondition",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2130,9 +2130,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testNullCondition",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2158,9 +2158,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testNotNullCondition",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2186,9 +2186,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testOrCondition",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2214,9 +2214,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testFieldProjection",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2242,9 +2242,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testFieldAlias",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2270,9 +2270,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testDistinctField",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2298,9 +2298,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testBoundCondition",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2326,9 +2326,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testOrderAscending",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2354,9 +2354,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testOrderDescending",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2382,9 +2382,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testLimitOffset",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2410,9 +2410,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testPage",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2438,9 +2438,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testCount",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2466,9 +2466,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testSum",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2494,9 +2494,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testAverage",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2522,9 +2522,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testMinimum",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2550,9 +2550,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testMaximum",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2578,9 +2578,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testGroupCount",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2606,9 +2606,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testHaving",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2634,9 +2634,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testInnerJoin",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2662,9 +2662,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testLeftJoin",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2690,9 +2690,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testSubQuery",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2718,9 +2718,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testUnion",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2746,9 +2746,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testMultipleJoins",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2774,9 +2774,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testInsert",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2802,9 +2802,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testBatchInsert",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2830,9 +2830,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testUpdate",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2858,9 +2858,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testDelete",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2886,9 +2886,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testExplicitPrimaryKey",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2914,9 +2914,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testIdentityReturn",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2942,9 +2942,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testIncrement",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2970,9 +2970,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testDecrement",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -2998,9 +2998,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testDuplicateFailure",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -3026,9 +3026,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testCommit",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -3054,9 +3054,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testRollback",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -3082,9 +3082,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testFailedWriteRollback",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -3110,9 +3110,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testRecoveryAfterRollback",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -3138,9 +3138,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testModelCreate",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -3166,9 +3166,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testModelUpdate",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -3194,9 +3194,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testModelDelete",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -3222,9 +3222,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testModelDataObject",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -3250,9 +3250,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testModelFieldAllowList",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -3278,9 +3278,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testModelInsertEvents",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -3306,9 +3306,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testModelUpdateEvents",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -3334,9 +3334,9 @@
       "kind": "migration",
       "execution": "integration",
       "state": "NOT_RUN",
-      "scope_note": "SQL Server语法。原框架+原生、适配包原Sqlsrv+原生、适配类+金仓三路线输入与断言相同；保留原组件和驱动差异。",
+      "scope_note": "在金仓 SQL Server 兼容模式下验证原框架功能。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerCoreTest::testModelRelation",
-      "sha256": "93e05f686a268dfcf6a5dabb619a7aef4b07adec080057233875a3f3f668a957",
+      "sha256": "dab227697abbf51189ca620c09db522847d5aa29eb222b77af6c299877dfb628",
       "package_role": "framework-regression"
     },
     {
@@ -3417,7 +3417,7 @@
           "method": "testHasManyRelation"
         }
       ],
-      "scope_note": "仅对照第一层关联结果；ThinkPHP3.2.5的relation逐条读取不等同于ThinkORM的with批量预加载机制。",
+      "scope_note": "验证 ThinkPHP 3.2.5 relation 的第一层关联结果。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerRelationSupplementTest::testOneToManyIncludesEmpty",
       "sha256": "8fa32814cd6fef2eb49c307b317f5188b296906510135f9c0cbbc4bb42d8ece5",
       "package_role": "framework-regression",
@@ -3445,7 +3445,7 @@
           "method": "testBindAttr"
         }
       ],
-      "scope_note": "ThinkPHP3.2.5使用as_fields；ThinkORM4使用bindAttr。",
+      "scope_note": "通过框架 as_fields 展开关联字段。",
       "id": "thinkphp3.2.5.sqlserver.SqlServerRelationSupplementTest::testOneToOneNamesExpanded",
       "sha256": "8fa32814cd6fef2eb49c307b317f5188b296906510135f9c0cbbc4bb42d8ece5",
       "package_role": "framework-regression",

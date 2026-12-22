@@ -7,11 +7,8 @@ final class PhpUnitRuntime
     public static function load($framework)
     {
         if ($framework !== 'thinkphp3.2.5') throw new \InvalidArgumentException('Unknown framework: ' . $framework);
-        $expected = '5.7';
-        $phar = getenv('KS_PHPUNIT5_PHAR');
-        if ($phar === false || $phar === '') {
-            $phar = Bootstrap::root() . '/runtime/installed/phpunit/phpunit-5.7.27.phar';
-        }
+        $expected = '5.7.27';
+        $phar = Bootstrap::root() . '/runtime/installed/phpunit/phpunit-' . $expected . '.phar';
         if (!is_file($phar) || !is_readable($phar)) {
             throw new EnvironmentException('未找到 PHPUnit ' . $expected . '：' . $phar);
         }
@@ -28,7 +25,7 @@ final class PhpUnitRuntime
             ob_end_clean();
         }
         $version = \PHPUnit_Runner_Version::id();
-        if (strpos($version, $expected . '.') !== 0) {
+        if ($version !== $expected) {
             throw new EnvironmentException('PHPUnit 版本不符：要求 ' . $expected . '，实际为 ' . $version);
         }
         return $version;

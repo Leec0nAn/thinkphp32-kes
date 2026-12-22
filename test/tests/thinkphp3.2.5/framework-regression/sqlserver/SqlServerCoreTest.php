@@ -54,7 +54,6 @@ class SqlServerCoreTest extends SqlServerCoreFixturefe0d11e5
         $info=$this->fields($this->modeCall('default_fields',function() use($self,$t) { return $self->context()->getFields($t); }));
         $this->assertTrue(isset($info['age'])); $this->assertTrue($info['age']['default']!==null);
         $this->assertSame(null,$info['payload']['default']);
-        // 不把原Sqlsrv的非空标记计算改写成MySQL元数据规则；原值由日志用于三路线对照。
     }
 
     /** 不存在字段的查询须报告失败。 */

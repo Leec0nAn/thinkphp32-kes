@@ -1,6 +1,6 @@
 <?php
 // Review-focused Oracle cases. Definitions only: no SQL executes on include.
-// Native Oracle and Kingbase Oracle receive the same SQL and inputs.
+// Oracle 兼容模式直接执行原 SQL 及输入参数。
 function review_oracle_base($prefix, $index, $id, $category, $description, $withTable)
 {
     $stem = $prefix . '_O' . sprintf('%02d', $index);
@@ -31,7 +31,7 @@ function review_oracle_lookup(&$case)
         'object' => array('kind' => 'FUNCTION', 'name' => $function));
 }
 
-function review_cases_oracle($backend, $prefix)
+function review_cases_oracle($prefix)
 {
     if (!preg_match('/^RP[A-F0-9]{10}$/D', $prefix)) throw new InvalidArgumentException('Unsafe Oracle review prefix');
     $cases = array();

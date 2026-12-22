@@ -11,7 +11,7 @@ ini_set('display_errors', '0');
 ini_set('zend.exception_ignore_args', '1');
 $options = getopt('', array('file:', 'class:', 'method:', 'framework:', 'mode:', 'backend:', 'report:',
     'keep-objects', 'acceptance-selection:'));
-foreach (array('file', 'class', 'method', 'framework', 'mode', 'backend', 'report') as $key) {
+foreach (array('file', 'class', 'method', 'framework', 'mode', 'report') as $key) {
     if (!isset($options[$key]) || !is_string($options[$key]) || $options[$key] === '') {
         fwrite(STDERR, 'Missing --' . $key . PHP_EOL);
         exit(2);
@@ -19,17 +19,21 @@ foreach (array('file', 'class', 'method', 'framework', 'mode', 'backend', 'repor
 }
 $root = Bootstrap::root();
 $file = realpath($options['file']);
-if (!$file || !is_file($file) || strpos($file, $root . '/tests/' . $options['framework'] . '/') !== 0
+if (!$file || !is_file($file) || strpos($file, $root . '/tests/thinkphp3.2.5/') !== 0
     || !preg_match('/^test[A-Za-z0-9_]+$/D', $options['method'])
     || $options['framework'] !== 'thinkphp3.2.5'
     || (!in_array($options['mode'], array('mysql', 'oracle', 'sqlserver'), true)
-        && !($options['mode'] === 'pg' && $options['backend'] === 'kingbase'
-             && basename($file) === 'ModeConfigurationPriorityTest.php'
+        && !($options['mode'] === 'pg'
+             && $file === $root . '/tests/thinkphp3.2.5/connection-session/ModeConfigurationPriorityTest.php'
+             && $options['class'] === 'KingbaseTestSuite\\ThinkPHP32\\AdapterPoints\\ModeConfigurationPriorityTest'
              && $options['method'] === 'testRejectPostgresqlModeEndpoint'))
-    || !in_array($options['backend'], array('kingbase', 'native'), true)) {
+    || (isset($options['backend']) && $options['backend'] !== 'kingbase')) {
     fwrite(STDERR, "Invalid test source, framework, mode or backend.\n");
     exit(2);
 }
+
+// 执行目标固定为金仓；原有 PG 拒绝专项命令显式传入 kingbase 时仍可运行。
+$options['backend'] = 'kingbase';
 
 $report = array('file' => $file, 'class' => $options['class'], 'method' => $options['method'],
     'framework' => $options['framework'], 'mode' => $options['mode'], 'backend' => $options['backend'],
@@ -53,8 +57,8 @@ try {
     if (isset($options['acceptance-selection'])) {
         $selection = $options['acceptance-selection'];
         $selection = is_string($selection) ? json_decode($selection, true) : null;
-        if (!is_array($selection) || $options['backend'] !== 'kingbase') {
-            throw new \InvalidArgumentException('验收筛选仅适用于金仓用例，且应使用 JSON 对象');
+        if (!is_array($selection)) {
+            throw new \InvalidArgumentException('验收筛选应使用 JSON 对象');
         }
         $options['acceptance-selection'] = $selection;
         $report['acceptance_selection'] = $selection;

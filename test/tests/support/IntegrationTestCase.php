@@ -9,7 +9,6 @@ abstract class IntegrationTestCase
 {
     private $frameworkName;
     private $modeName;
-    private $backendName;
     private $keep;
     private $testContext;
     private $assertionCount = 0;
@@ -20,11 +19,12 @@ abstract class IntegrationTestCase
 
     public function __construct($framework,$mode,$backend,$keep=false)
     {
-        $this->frameworkName=$framework; $this->modeName=$mode; $this->backendName=$backend; $this->keep=$keep;
+        if ($backend !== 'kingbase') throw new \InvalidArgumentException('Only Kingbase test targets are supported');
+        $this->frameworkName=$framework; $this->modeName=$mode; $this->keep=$keep;
     }
     public function framework() { return $this->frameworkName; }
     public function mode() { return $this->modeName; }
-    public function backend() { return $this->backendName; }
+    public function backend() { return 'kingbase'; }
     public function setAcceptanceSelection(array $selection)
     {
         if (!$selection || array_diff(array_keys($selection), array('variant','fixtures'))) {
@@ -85,7 +85,7 @@ abstract class IntegrationTestCase
     }
     private function newFixtureContext()
     {
-        return new Context($this->frameworkName, $this->modeName, $this->backendName, array(), $this->keep);
+        return new Context($this->frameworkName, $this->modeName, $this->backend(), array(), $this->keep);
     }
     public function log($tag,$value) { Bootstrap::log($tag,$value); }
     public function notApplicable($reason) { throw new NotApplicableException($reason); }
@@ -200,14 +200,13 @@ abstract class IntegrationTestCase
         $factory=($set==='basics' ? 'routine_cases_' : 'review_cases_').$mode;
         $prefix='RP'.strtoupper(substr(md5(uniqid('',true)),0,10));
         $selected=null;
-        foreach (call_user_func($factory,$this->backendName,$prefix) as $candidate) if ($candidate['id']===$id) $selected=$candidate;
+        foreach (call_user_func($factory,$prefix) as $candidate) if ($candidate['id']===$id) $selected=$candidate;
         if (!$selected) throw new \InvalidArgumentException('Unknown fixture '.$mode.'/'.$set.'/'.$id);
         $this->log('ROUTINE_CASE',array('set'=>$set,'id'=>$id,'description'=>$selected['description']));
         if (!empty($selected['boundary'])) {
             $this->recordLimitation('Database syntax boundary',array('fixture'=>$id,'reason'=>isset($selected['reason']) ? $selected['reason'] : 'Unsupported original form'));
             $this->assertTrue(true,'Boundary fixture explicitly declared'); return;
         }
-        if (isset($selected['frameworks']) && !in_array('tp32',$selected['frameworks'],true)) $this->notApplicable('Original framework does not expose this fixture interface');
         foreach ($selected['steps'] as $step) {
             if ($step['api']==='out_bind' || (in_array($step['api'],array('execute','query'),true) && !empty($step['bind']))) {
                 $this->notApplicable('ThinkPHP 3.2.5 raw interfaces do not expose binding arrays or PHP OUT write-back');
@@ -271,9 +270,7 @@ abstract class IntegrationTestCase
     private function fixtureObjectExists($c,$object)
     {
         $name=$c->observerPDO()->quote($object['name']); $kind=$object['kind'];
-        if ($this->backendName==='native' && $this->modeName==='oracle') $sql='SELECT COUNT(*) FROM user_objects WHERE object_name='.$name.' AND object_type='.$c->observerPDO()->quote($kind);
-        elseif ($kind==='TABLE') $sql='SELECT COUNT(*) FROM information_schema.tables WHERE lower(table_name)=lower('.$name.')';
-        elseif ($this->backendName==='native' && $this->modeName==='sqlserver') $sql="SELECT COUNT(*) FROM sys.objects WHERE name=".$name." AND type IN ('P','FN','IF','TF')";
+        if ($kind==='TABLE') $sql='SELECT COUNT(*) FROM information_schema.tables WHERE lower(table_name)=lower('.$name.')';
         else $sql='SELECT COUNT(*) FROM information_schema.routines WHERE lower(routine_name)=lower('.$name.')';
         return (int)$c->observerPDO()->query($sql)->fetchColumn()>0;
     }
