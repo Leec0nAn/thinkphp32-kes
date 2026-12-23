@@ -12,9 +12,8 @@ class KingbaseDoctorDiagnosticTest extends ThinkPHP32TestCase
     public function testConnectionFailureWithConfiguredOrEmptyPassword()
     {
         Bootstrap::loadFramework('thinkphp3.2.5');
-        $package = dirname(Bootstrap::root());
         $command = escapeshellarg(Bootstrap::root() . '/runners/php56')
-            . ' ' . escapeshellarg($package . '/bin/kingbase-doctor');
+            . ' ' . escapeshellarg(Bootstrap::doctorPath());
         $assignments = 'KDB_HOST=127.0.0.1 KDB_PORT=1 KDB_DBNAME=diagnostic KDB_USER=diagnostic KDB_MODE=mysql ';
         foreach (array('verification-only', '') as $password) {
             $lines = array();

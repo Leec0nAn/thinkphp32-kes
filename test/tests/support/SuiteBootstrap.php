@@ -10,6 +10,10 @@ class Bootstrap
         return 'adapted';
     }
     public static function root() { return dirname(dirname(__DIR__)); }
+    public static function doctorPath()
+    {
+        return dirname(self::root()) . '/bin/kingbase-doctor';
+    }
     public static function localConfig()
     {
         $file = self::root() . '/config/local.jsonc';

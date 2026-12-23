@@ -390,7 +390,7 @@
       "execution": "integration",
       "title": "诊断工具失败提示与空口令处理",
       "section": "连接与会话",
-      "sha256": "f3a7befe79670e4622f8d1c8a5e7da3d27c3489e84235ffe2cd2470e400bd6f3",
+      "sha256": "a9d5a62b8cbb4f476f94b71038bc032f4bcda47ef3027b298f54405706f3b07b",
       "original_id": null,
       "catalog": {
         "scenario": "指定不可连接的地址，分别使用非空和空口令执行诊断。",
