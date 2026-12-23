@@ -7,11 +7,11 @@
 
 ### 准备环境
 
-使用 PHP 5.6，安装与运行环境匹配的金仓 PDO_KDB 扩展及客户端库，并使用已启用 PDO_KDB 的 PHP 5.6 和 Composer 2.2 LTS。
+安装匹配的金仓 PDO_KDB 扩展及客户端库，使用已启用该扩展的 PHP 5.6 和 Composer 2.2 LTS。
 
 ### Composer 安装独立适配包
 
-适配包以独立插件形式安装，只新增金仓驱动类及方言，不替换原框架源码，不改变已有 ThinkPHP 3.2.5 版本。在原版 ThinkPHP 3.2.5 项目根目录执行：
+在已有 ThinkPHP 3.2.5 项目根目录执行以下命令，安装金仓适配插件，原框架版本保持不变：
 
 ```bash
 composer config repositories.thinkphp32-kingbase vcs https://github.com/Leec0nAn/ThinkPHP3.2.5-kingbase.git

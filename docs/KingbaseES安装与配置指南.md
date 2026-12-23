@@ -148,14 +148,12 @@ PDO驱动列表中应包含`kdb`。
 
 ## 2. Composer 安装独立适配包
 
-在已有的原版 ThinkPHP 3.2.5 项目根目录，使用已启用 PDO_KDB 的 PHP 5.6 和 Composer 2.2 LTS 执行：
+在已有 ThinkPHP 3.2.5 项目根目录执行以下命令，安装金仓适配插件，原框架版本保持不变：
 
 ```bash
 composer config repositories.thinkphp32-kingbase vcs https://github.com/Leec0nAn/ThinkPHP3.2.5-kingbase.git
 composer require kingbase/thinkphp32-kingbase
 ```
-
-适配包以独立插件形式安装到项目的 `vendor/` 目录，只新增金仓驱动类及方言，不替换原框架源码，不改变已有 ThinkPHP 3.2.5 版本。
 
 已安装的项目可执行 `composer update kingbase/thinkphp32-kingbase` 更新适配包。
 
