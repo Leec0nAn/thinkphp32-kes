@@ -6,6 +6,7 @@
 
 - ThinkPHP 3.2.5；
 - PHP 5.6；
+- 采用独立适配包安装时，使用 Composer 2.2 LTS；
 - 已安装与KingbaseES版本、操作系统、CPU架构、PHP版本及线程安全模式相匹配的金仓官方PDO_KDB驱动。
 
 金仓官方驱动可从以下地址获取：
@@ -145,7 +146,22 @@ ldd "$PHP_EXT_DIR/pdo_kdb.so" | grep -E 'libkci|not found'
 
 PDO驱动列表中应包含`kdb`。
 
-## 2. 获取框架代码
+## 2. 安装
+
+### 2.1 Composer 安装独立适配包（推荐）
+
+在已有的原版 ThinkPHP 3.2.5 项目根目录，使用已启用 PDO_KDB 的 PHP 5.6 和 Composer 2.2 LTS 执行：
+
+```bash
+composer config repositories.thinkphp32-kingbase vcs https://github.com/Leec0nAn/ThinkPHP3.2.5-kingbase.git
+composer require kingbase/thinkphp32-kingbase
+```
+
+适配包安装在项目的 `vendor/` 目录，无需替换原版框架源码。
+
+已安装的项目可执行 `composer update kingbase/thinkphp32-kingbase` 更新适配包。
+
+### 2.2 使用已适配的框架源码
 
 获取 `3.2.5_kingbase` 分支：
 
@@ -153,7 +169,22 @@ PDO驱动列表中应包含`kdb`。
 git clone -b 3.2.5_kingbase https://github.com/king-db/thinkphp-3.2-kingbase.git
 ```
 
+选择此方式时，无需再安装独立适配包。
+
 ## 3. 驱动加载
+
+### 3.1 独立适配包
+
+在应用入口文件（通常为 `index.php`）中先加载 Composer 自动加载文件，再加载框架，保留入口文件的其他原有配置：
+
+```php
+require __DIR__ . '/vendor/autoload.php';
+require __DIR__ . '/ThinkPHP/ThinkPHP.php';
+```
+
+项目已加载 `vendor/autoload.php` 时，无需重复加载。Composer 自动加载适配包中的 KingbaseES 驱动类及三种兼容模式的方言类。
+
+### 3.2 已适配的框架源码
 
 KingbaseES 驱动类位于 `ThinkPHP/Library/Think/Db/Driver/`，由原有 ThinkPHP 自动加载机制加载。应用入口和框架启动方式保持不变。
 
@@ -236,9 +267,13 @@ return array(
 
 ## 7. 验证安装结果
 
-在仓库根目录执行：
+在项目根目录按所选安装方式执行对应的诊断命令：
 
 ```bash
+# 独立适配包
+php5.6 vendor/bin/kingbase-doctor
+
+# 已适配的框架源码
 php5.6 bin/kingbase-doctor
 ```
 
@@ -253,11 +288,9 @@ export KDB_DBNAME=test
 export KDB_USER=system
 export KDB_PASSWORD='<数据库密码>'
 export KDB_MODE=mysql
-
-php5.6 bin/kingbase-doctor
 ```
 
-诊断输出不会主动显示数据库密码。
+设置上述连接信息后，再执行对应的诊断命令。诊断输出不会主动显示数据库密码。
 
 还可以在应用中执行一个最小查询，确认ThinkPHP已经加载Kingbase驱动：
 
@@ -286,9 +319,13 @@ php --ri pdo_kdb
 
 确认应用实际使用的 PHP 配置已启用 PDO_KDB 扩展，并且客户端库能够正常加载。
 
+如果 Composer 提示缺少 `ext-pdo_kdb`，确认运行 Composer 的 PHP 5.6 环境也已启用 PDO_KDB。
+
 ### 8.3 找不到Kingbase驱动类
 
-确认已使用本仓库的 `3.2.5_kingbase` 分支，并检查 `ThinkPHP/Library/Think/Db/Driver/Kingbase.class.php` 是否存在。
+使用独立适配包时，确认项目已安装 `kingbase/thinkphp32-kingbase`，且入口文件在加载框架前已经引入 `vendor/autoload.php`。
+
+使用已适配的框架源码时，确认已使用本仓库的 `3.2.5_kingbase` 分支，并检查 `ThinkPHP/Library/Think/Db/Driver/Kingbase.class.php` 是否存在。
 
 ### 8.4 提示兼容模式不匹配
 

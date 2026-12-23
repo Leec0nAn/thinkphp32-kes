@@ -5,7 +5,43 @@
 
 ## 使用方法
 
-使用 PHP 5.6，安装与运行环境匹配的金仓 PDO_KDB 扩展及客户端库。在应用数据库配置中设置 `DB_TYPE` 为 `kingbase`，填写连接信息即可使用。可通过 `DB_KDB_MODE` 指定 `mysql`、`oracle` 或 `sqlserver`，省略时自动识别。
+### 准备环境
+
+使用 PHP 5.6，安装与运行环境匹配的金仓 PDO_KDB 扩展及客户端库。使用 Composer 安装时，需使用已启用 PDO_KDB 的 PHP 5.6 和 Composer 2.2 LTS。
+
+### 安装
+
+#### 方式一：Composer 安装独立适配包（推荐）
+
+在已有的原版 ThinkPHP 3.2.5 项目根目录执行：
+
+```bash
+composer config repositories.thinkphp32-kingbase vcs https://github.com/Leec0nAn/ThinkPHP3.2.5-kingbase.git
+composer require kingbase/thinkphp32-kingbase
+```
+
+已安装的项目可执行 `composer update kingbase/thinkphp32-kingbase` 更新适配包。
+
+在应用入口文件（通常为 `index.php`）中先加载 Composer 自动加载文件，再加载框架，保留入口文件的其他原有配置：
+
+```php
+require __DIR__ . '/vendor/autoload.php';
+require __DIR__ . '/ThinkPHP/ThinkPHP.php';
+```
+
+项目已加载 `vendor/autoload.php` 时，无需重复加载。
+
+#### 方式二：使用已适配的框架源码
+
+```bash
+git clone -b 3.2.5_kingbase https://github.com/king-db/thinkphp-3.2-kingbase.git
+```
+
+该方式由框架自动加载内置的 KingbaseES 驱动类，无需再安装独立适配包。
+
+### 连接配置
+
+在 `Application/Common/Conf/config.php` 中设置 `DB_TYPE` 为 `kingbase`，填写数据库连接信息即可使用。可通过 `DB_KDB_MODE` 指定 `mysql`、`oracle` 或 `sqlserver`，省略时自动识别。
 
 - [安装与连接配置](docs/KingbaseES安装与配置指南.md)
 - [KingbaseES 访问示例](docs/KingbaseES访问示例.md)
