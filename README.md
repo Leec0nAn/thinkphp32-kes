@@ -11,7 +11,7 @@
 
 ### Composer 安装独立适配包
 
-在已有 ThinkPHP 3.2.5 项目根目录执行以下命令，安装金仓适配插件，原框架版本保持不变：
+在已有 ThinkPHP 3.2.5 项目根目录执行以下命令，安装金仓适配插件：
 
 ```bash
 composer config repositories.thinkphp32-kingbase vcs https://github.com/Leec0nAn/ThinkPHP3.2.5-kingbase.git
@@ -19,6 +19,8 @@ composer require kingbase/thinkphp32-kingbase
 ```
 
 已安装的项目可执行 `composer update kingbase/thinkphp32-kingbase` 更新适配包。
+
+插件安装后，原框架版本保持不变，不影响原有功能的使用。
 
 在应用入口文件（通常为 `index.php`）中先加载 Composer 自动加载文件，再加载框架，保留入口文件的其他原有配置：
 
