@@ -14,7 +14,7 @@
 在已有 ThinkPHP 3.2.5 项目根目录执行以下命令，安装金仓适配插件：
 
 ```bash
-composer config repositories.thinkphp32-kingbase vcs https://github.com/Leec0nAn/ThinkPHP3.2.5-kingbase.git
+composer config repositories.thinkphp32-kingbase composer https://raw.githubusercontent.com/king-db/thinkphp-3.2-kingbase/3.2.5_kingbase/packaging/thinkphp32-kingbase
 composer require kingbase/thinkphp32-kingbase
 ```
 
@@ -46,6 +46,7 @@ require __DIR__ . '/ThinkPHP/ThinkPHP.php';
 - `bin/`：连接诊断工具。
 - `examples/`：连接配置示例。
 - `test/`：功能测试工程。
+- [`packaging/thinkphp32-kingbase/`](packaging/thinkphp32-kingbase/README.md)：独立适配包构建和发布。
 
 ## 简介
 
