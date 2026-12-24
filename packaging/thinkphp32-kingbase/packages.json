@@ -18,7 +18,7 @@
                 "bin": ["bin/kingbase-doctor"],
                 "dist": {
                     "type": "zip",
-                    "url": "https://github.com/king-db/thinkphp-3.2-kingbase/releases/download/adapter-v1.0.5/thinkphp32-kingbase-1.0.5.zip"
+                    "url": "https://raw.githubusercontent.com/king-db/thinkphp-3.2-kingbase/3.2.5_kingbase/packaging/thinkphp32-kingbase/dist/thinkphp32-kingbase-1.0.5.zip"
                 }
             }
         }
