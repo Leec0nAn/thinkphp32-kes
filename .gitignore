@@ -1,1 +1,7 @@
 .idea
+.vscode/
+*.code-workspace
+*.iml
+/kingbase-driver
+/vendor/
+/composer.lock

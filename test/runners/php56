@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# 使用随测试工程交付的 PHP 配置，加载仓库根目录中的金仓驱动。
+if ! command -v php5.6 >/dev/null 2>&1; then
+    printf '%s\n' '未找到 php5.6，请安装 PHP 5.6。' >&2
+    exit 2
+fi
+
+suite_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
+driver_dir="$(dirname -- "$suite_root")/kingbase-driver"
+if [[ ! -f "$driver_dir/pdo_kdb.so" || ! -f "$driver_dir/libkci.so.5" ]]; then
+    printf '请将 pdo_kdb.so 和 libkci.so.5 一同放入 %s。\n' "$driver_dir" >&2
+    exit 2
+fi
+
+driver_dir="$(cd -- "$driver_dir" && pwd -P)"
+export LD_LIBRARY_PATH="$driver_dir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+export PHP_INI_SCAN_DIR=
+exec php5.6 -c "$suite_root/config/php.ini" -d "extension=$driver_dir/pdo_kdb.so" "$@"
